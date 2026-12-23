@@ -93,23 +93,25 @@ export default function PoliciesPage() {
   return (
     <>
       <main>
-        {/* ── Page hero ─────────────────────────────────────────────────── */}
-        <section className="pt-14 pb-16">
+        {/* ── Intro and policies list ───────────────────────────────────── */}
+        {/* --below is the colour of the closing note, so the sweep meets it. */}
+        <section className="info-band hero-band hero-band-meets [--below:var(--foreground)] dark:[--below:var(--rose-gold-50)]">
           <div className={container}>
-            <Breadcrumbs page="Studio Policies" href="/policies" />
-
-            <div className="grid lg:grid-cols-[1fr_1fr] xl:grid-cols-[1fr_540px] gap-10">
-              <h1 className="font-nyght text-6xl lg:text-7xl leading-[0.95] tracking-[-0.02em]">
-                Let&apos;s agree
-                <br />
-                to <em className="font-nyght-italic text-(--accent)">agree.</em>
-              </h1>
-              <div className="self-end space-y-6">
-                <p className="text-lg text-(--ink-soft) leading-relaxed text-pretty">
-                  At Moxie, we believe clear expectations create the best
-                  experience for everyone. These policies are simply here to
-                  help appointments run smoothly and respect the time of both
-                  our clients and artists.
+            <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-18">
+              {/* Stays put on wide screens while the list scrolls. The offset
+                  is where the column already sits under the header, so it
+                  never jumps. */}
+              <div className="lg:sticky lg:top-[141px] lg:self-start">
+                <Breadcrumbs page="Studio Policies" href="/policies" />
+                <h1 className="font-nyght text-6xl lg:text-7xl leading-[0.95] tracking-[-0.02em] mb-5">
+                  Let&apos;s agree
+                  <br />
+                  to{" "}
+                  <em className="font-nyght-italic text-(--accent)">agree.</em>
+                </h1>
+                <p className="text-lg text-(--ink-soft) leading-relaxed max-w-[42ch] mb-6 text-pretty">
+                  A few simple agreements so every appointment runs smoothly and
+                  everyone&apos;s time is respected.
                 </p>
                 <Button
                   href="/moxie_policies.pdf"
@@ -120,42 +122,29 @@ export default function PoliciesPage() {
                   Download &amp; Sign
                 </Button>
               </div>
-            </div>
 
-            {/* Download link */}
-            {/* <div className="mt-6">
-              <Button
-                href="/moxie_policies.pdf"
-                download="Moxie_Beauty_Studio_Client_Policies.pdf"
-                variant="outline"
-                icon={<DownloadIcon />}
-              >
-                Download &amp; Sign
-              </Button>
-            </div> */}
-          </div>
-        </section>
-
-        {/* ── Policies list ─────────────────────────────────────────────── */}
-        <section className="py-20">
-          <div className={container}>
-            <div className="max-w-3xl">
-              {policies.map(({ num, heading, body }) => (
-                <div
-                  key={num}
-                  className="grid sm:grid-cols-[80px_1fr] gap-4 py-10 rule-fade border-b border-(--line-soft)"
-                >
-                  <span className="font-nyght-bold text-[11px] tracking-[0.3em] uppercase text-(--ink-mute) pt-1">
-                    {num}
-                  </span>
-                  <div>
-                    <h2 className="font-nyght text-2xl md:text-3xl text-(--foreground) mb-3">
-                      {heading}
-                    </h2>
-                    <p className="text-(--ink-soft) leading-relaxed">{body}</p>
+              {/* Top padding lines the first heading up with the title's
+                  second line. */}
+              <div className="lg:pt-[130px]">
+                {policies.map(({ num, heading, body }) => (
+                  <div
+                    key={num}
+                    className="grid gap-2.5 py-9 first:pt-0 border-t border-(--line-soft) first:border-t-0 min-[721px]:grid-cols-[56px_minmax(0,1fr)] min-[721px]:gap-4"
+                  >
+                    <span className="font-nyght-bold text-[11px] tracking-[0.3em] uppercase text-(--ink-mute) pt-2">
+                      {num}
+                    </span>
+                    <div>
+                      <h2 className="font-nyght text-2xl md:text-3xl text-(--foreground) mb-3">
+                        {heading}
+                      </h2>
+                      <p className="text-(--ink-soft) leading-relaxed max-w-[64ch]">
+                        {body}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </section>

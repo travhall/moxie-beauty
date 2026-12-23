@@ -535,6 +535,36 @@ details.faq-item[open] .faq-chev {
 .info-band.hero-band::after {
   padding: 0 0 1.5px;
 }
+/* For a hero that sits directly on a block of another colour: no gap, and
+   that colour (--below) fills in behind the sweep. */
+.info-band.hero-band-meets {
+  margin-bottom: 0;
+}
+.hero-band-meets::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 0 0,
+    transparent 71.5px,
+    var(--below) 72px
+  );
+}
+@media (min-width: 721px) {
+  .hero-band-meets::before {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(
+      circle at 0 0,
+      transparent 139.5px,
+      var(--below) 140px
+    );
+  }
+}
 .open-line {
   position: relative;
   padding-top: 20px;
