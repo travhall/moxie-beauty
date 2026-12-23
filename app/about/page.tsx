@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Appointments from "@/components/appointments";
 import Breadcrumbs from "@/components/breadcrumbs";
-import FactStrip from "@/components/fact-strip";
-import MarqueeTicker from "@/components/marquee-ticker";
+import PageIntro from "@/components/page-intro";
+import FramedPhoto from "@/components/framed-photo";
 import StudioFilmstrip from "@/components/studio-filmstrip";
 import { containerClass } from "@/lib/layout";
 
@@ -43,40 +43,40 @@ export default function AboutPage() {
     <>
       <main>
         {/* ── Page hero ─────────────────────────────────────────────────── */}
-        <section className="pt-14 pb-16 border-b border-(--line-soft)">
+        <section className="info-band hero-band">
           <div className={container}>
             <Breadcrumbs page="Our Story" href="/about" />
 
-            <div className="grid lg:grid-cols-[1fr_1fr] xl:grid-cols-[1fr_540px] gap-10 mb-16">
-              <h1 className="font-nyght text-6xl lg:text-7xl leading-[0.95] tracking-[-0.02em]">
-                More than
-                <br />
-                <em className="font-nyght-italic text-(--accent)">beauty.</em>
-              </h1>
-              <p className="text-lg text-(--ink-soft) leading-relaxed self-end text-pretty">
-                Moxie was built on the belief that beauty services should feel
-                personal.
-              </p>
-            </div>
-
-            {/* Fact strip */}
-            <FactStrip
-              items={[
+            <PageIntro
+              title={
+                <>
+                  More than
+                  <br />
+                  <em className="font-nyght-italic text-(--accent)">beauty.</em>
+                </>
+              }
+              lead={
+                <>
+                  Moxie was built on the belief that beauty services should feel
+                  personal.
+                </>
+              }
+              facts={[
                 { k: "Founded", v: "2021" },
                 {
-                  k: "Your appointment",
+                  k: "Appointments",
                   v: (
                     <span>
-                      1<em className="font-nyght-italic">:</em>1, always
+                      1:1, <em className="font-nyght-italic text-(--accent-text)">always</em>
                     </span>
                   ),
                 },
-                { k: "Specialist", v: "Lashes & Brows" },
+                { k: "Specialty", v: "Lashes & Brows" },
                 {
                   k: "Reviews",
                   v: (
                     <span>
-                      5<em className="font-nyght-italic">★</em> on Google
+                      5<em className="font-nyght-italic text-(--accent-text)">★</em> on Google
                     </span>
                   ),
                 },
@@ -91,8 +91,8 @@ export default function AboutPage() {
             <div className="grid md:grid-cols-[340px_1fr] gap-8 md:gap-x-12 md:gap-y-12 lg:gap-x-16 lg:gap-y-8">
               {/* Portrait — spans both text rows on desktop */}
               <div className="lg:row-span-2 lg:ml-8 lg:mt-16">
-                <div
-                  className="relative w-full max-w-85 rounded-t-[170px] rounded-b-2xl overflow-hidden border-l-8 border-b-2 border-(--accent) shadow-xl bg-(--accent)"
+                <FramedPhoto
+                  className="w-full max-w-85"
                   style={{ height: "400px" }}
                 >
                   <Image
@@ -104,7 +104,7 @@ export default function AboutPage() {
                     sizes="340px"
                     priority
                   />
-                </div>
+                </FramedPhoto>
               </div>
 
               {/* Eyebrow + Heading — beside image on tablet+, above body on desktop */}
@@ -144,7 +144,7 @@ export default function AboutPage() {
 
                 {/* cSpell:ignore wasn couldn */}
 
-                <div className="mt-10 pt-8 border-t border-(--line-soft)">
+                <div className="mt-10 pt-8 rule-fade border-t border-(--line-soft)">
                   <p className="font-nyght text-3xl text-(--foreground)">
                     Jackie
                     <em className="font-nyght-italic text-(--accent)">.</em>
@@ -274,19 +274,6 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-
-        {/* ── Marquee ───────────────────────────────────────────────────── */}
-        <MarqueeTicker
-          items={[
-            "1:1 appointments",
-            "est. 2021",
-            "intentional by design",
-            "brows & lashes",
-            "rochester, wi",
-            "5★ on google",
-            "beautiful & intentional",
-          ]}
-        />
 
         {/* ── Studio mosaic ─────────────────────────────────────────────── */}
         <section className="py-20">

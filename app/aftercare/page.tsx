@@ -172,7 +172,7 @@ export default function AftercarePage() {
     <>
       <main>
         {/* ── Page hero ─────────────────────────────────────────────────── */}
-        <section className="pt-14 border-b border-(--line-soft)">
+        <section className="pt-14 rule-fade border-b border-(--line-soft)">
           <div className={container}>
             <Breadcrumbs page="Aftercare" href="/aftercare" />
 
@@ -223,7 +223,7 @@ export default function AftercarePage() {
               key={num}
               id={`aftercare-${num.toLowerCase()}`}
               aria-labelledby={`aftercare-${num.toLowerCase()}-heading`}
-              className="py-44 border-b border-(--line-soft)"
+              className="py-44 rule-fade border-b border-(--line-soft)"
               tabIndex={-1}
             >
               <div className={container}>
@@ -297,7 +297,7 @@ export default function AftercarePage() {
         </section>
 
         {/* ── Questions note ────────────────────────────────────────────── */}
-        <section className="py-16 bg-(--foreground) z-50 relative">
+        <section className="py-16 bg-(--foreground) dark:bg-(--rose-gold-50) z-50 relative">
           <div className={container}>
             <div className="max-w-2xl">
               <p className="font-nyght text-3xl lg:text-4xl text-(--background) leading-snug mb-5">

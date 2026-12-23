@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
+import { Link } from "next-view-transitions";
 import Appointments from "@/components/appointments";
-import MarqueeTicker from "@/components/marquee-ticker";
 import Breadcrumbs from "@/components/breadcrumbs";
-import FactStrip from "@/components/fact-strip";
-import ServiceCardClient from "@/components/service-card-client";
+import PageIntro from "@/components/page-intro";
+import DiagArrow from "@/components/icons/DiagArrow";
+import ServiceCardClient, {
+  type ServiceCardData,
+} from "@/components/service-card-client";
 import { containerClass } from "@/lib/layout";
 import {
   getSquareServicesSafe,
+  cardMeta,
   formatPrice,
-  formatDuration,
-  lowestPrice,
-  primaryDuration,
   prefillVariationId,
   groupServices,
-  isComplimentary,
   serviceFacts,
   type SquareService,
 } from "@/lib/square";
@@ -54,15 +54,28 @@ export const metadata: Metadata = {
 
 // ── Live service helpers ──────────────────────────────────────────────────────
 
-/** Build meta string array from a live Square service. */
-function squareMeta(svc: SquareService): string[] {
-  const price = lowestPrice(svc.variations);
-  const duration = primaryDuration(svc.variations);
-  const meta: string[] = [];
-  if (isComplimentary(svc.variations)) meta.push("Complimentary");
-  else meta.push(price != null ? `From ${formatPrice(price)}` : "Ask us");
-  if (duration != null) meta.push(formatDuration(duration));
-  return meta;
+/** Two-up card grid, with an extra card to complete an odd-numbered row. */
+function ServiceGrid({ cards }: { cards: ServiceCardData[] }) {
+  return (
+    <div className="service-grid service-hover-fade">
+      {cards.map((c) => (
+        <ServiceCardClient key={c.serviceId ?? c.name} {...c} />
+      ))}
+      {cards.length % 2 === 1 && (
+        <Link href="/contact" className="service-card service-card-invite">
+          <span className="service-card-body">
+            <span className="service-card-name font-nyght">Not sure which?</span>
+            <span className="service-card-desc">
+              Send us a message and we&apos;ll choose together.
+            </span>
+            <span className="service-card-arrow" aria-hidden="true">
+              <DiagArrow />
+            </span>
+          </span>
+        </Link>
+      )}
+    </div>
+  );
 }
 
 /* ── Page ──────────────────────────────────────────────────────────────── */
@@ -84,12 +97,11 @@ export default async function ServicesPage() {
   }
 
   // Build per-section card arrays — live data if available, otherwise fallback
-  function liveCards(svcs: SquareService[], startNum: number) {
-    return svcs.map((svc, i) => ({
-      num: String(startNum + i).padStart(2, "0"),
+  function liveCards(svcs: SquareService[]) {
+    return svcs.map((svc) => ({
       name: svc.name,
       desc: svc.description,
-      meta: squareMeta(svc),
+      meta: cardMeta(svc.variations),
       serviceId: svc.id,
       variationId: prefillVariationId(svc.variations),
     }));
@@ -97,12 +109,8 @@ export default async function ServicesPage() {
 
   // cSpell:ignore svcs
 
-  const fallbackCards = (
-    category: FallbackService["category"],
-    startNum: number,
-  ) =>
-    FALLBACK_SERVICES.filter((s) => s.category === category).map((s, i) => ({
-      num: String(startNum + i).padStart(2, "0"),
+  const fallbackCards = (category: FallbackService["category"]) =>
+    FALLBACK_SERVICES.filter((s) => s.category === category).map((s) => ({
       name: s.name,
       desc: s.desc,
       meta: s.cardMeta,
@@ -110,15 +118,11 @@ export default async function ServicesPage() {
       variationId: null,
     }));
 
-  const browCards = useLive
-    ? liveCards(groups.brow, 1)
-    : fallbackCards("brow", 1);
-  const lashCards = useLive
-    ? liveCards(groups.lash, browCards.length + 1)
-    : fallbackCards("lash", browCards.length + 1);
+  const browCards = useLive ? liveCards(groups.brow) : fallbackCards("brow");
+  const lashCards = useLive ? liveCards(groups.lash) : fallbackCards("lash");
   const extrasCards = useLive
-    ? liveCards(groups.extras, browCards.length + lashCards.length + 1)
-    : fallbackCards("extras", browCards.length + lashCards.length + 1);
+    ? liveCards(groups.extras)
+    : fallbackCards("extras");
 
   const facts = live && useLive ? serviceFacts(live) : FALLBACK_FACTS;
   const minutes = (ms: number) => Math.round(ms / 60_000);
@@ -169,29 +173,29 @@ export default async function ServicesPage() {
       />
       <main>
         {/* ── Page hero ─────────────────────────────────────────────────── */}
-        <section className="pt-14 pb-16 border-b border-(--line-soft)">
+        <section className="info-band hero-band">
           <div className={container}>
             <Breadcrumbs page="Services & Pricing" href="/services" />
 
-            <div className="grid lg:grid-cols-[1fr_1fr] xl:grid-cols-[1fr_540px] gap-10 mb-16">
-              <h1 className="font-nyght text-6xl lg:text-7xl leading-[0.95] tracking-[-0.02em]">
-                Quality work,
-                <br />
-                crafted with{" "}
-                <em className="font-nyght-italic text-(--accent)">care</em>.
-              </h1>
-              <p className="text-lg text-(--ink-soft) leading-relaxed self-end text-pretty">
-                A focused list of lash and brow services — each one designed
-                around the consultation we&apos;ll have before we begin. Prices
-                are starting points; final pricing reflects your shape, density,
-                and the time we spend together.
-              </p>
-            </div>
-
-            {/* Fact strip */}
-            <FactStrip
-              items={[
-                { k: "Studio", v: "By appointment" },
+            <PageIntro
+              title={
+                <>
+                  Quality work,
+                  <br />
+                  crafted with{" "}
+                  <em className="font-nyght-italic text-(--accent)">care</em>.
+                </>
+              }
+              lead={
+                <>
+                  A focused list of lash and brow services — each one designed
+                  around the consultation we&apos;ll have before we begin. Prices
+                  are starting points; final pricing reflects your shape, density,
+                  and the time we spend together.
+                </>
+              }
+              facts={[
+                { k: "Starting at", v: formatPrice(facts.startingPriceCents) },
                 {
                   k: "Sessions",
                   v:
@@ -204,35 +208,21 @@ export default async function ServicesPage() {
                       "Varies"
                     ),
                 },
-                { k: "Starting", v: formatPrice(facts.startingPriceCents) },
                 {
-                  k: "First visit",
-                  v: <em className="font-nyght-italic">Complimentary</em>,
+                  k: "Consultation",
+                  v: <em className="font-nyght-italic text-(--accent-text)">Complimentary</em>,
                 },
+                { k: "Booking", v: "By appointment" },
               ]}
             />
           </div>
         </section>
 
-        {/* ── Marquee ───────────────────────────────────────────────────── */}
-        <MarqueeTicker
-          items={[
-            "brow lamination",
-            "signature lashes",
-            "volume sets",
-            "lash lifts",
-            "microblading",
-            "brow shaping",
-            "tinting",
-            "lash fills",
-          ]}
-        />
-
         {/* ── I · Brow ──────────────────────────────────────────────────── */}
         {browCards.length > 0 && (
           <section id="brow" className="py-20">
             <div className={container}>
-              <div className="grid lg:grid-cols-[420px_540px] gap-4 justify-between mb-10">
+              <div className="grid lg:grid-cols-[minmax(0,420px)_minmax(0,540px)] gap-4 lg:gap-10 justify-between mb-10">
                 <div>
                   <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--ink-mute) mb-4">
                     I · Brow
@@ -254,19 +244,7 @@ export default async function ServicesPage() {
                 </p>
               </div>
 
-              <div className="divide-y-0 service-hover-fade">
-                {browCards.map((c) => (
-                  <ServiceCardClient
-                    key={c.num}
-                    num={c.num}
-                    name={c.name}
-                    desc={c.desc}
-                    meta={c.meta}
-                    serviceId={c.serviceId}
-                    variationId={c.variationId}
-                  />
-                ))}
-              </div>
+              <ServiceGrid cards={browCards} />
             </div>
           </section>
         )}
@@ -274,7 +252,7 @@ export default async function ServicesPage() {
         {/* ── Price ribbon — shown when at least one adjacent section exists ── */}
         {(browCards.length > 0 || lashCards.length > 0) && (
           <section
-            className="py-20 bg-(--foreground) z-50 relative"
+            className="py-20 bg-(--foreground) dark:bg-(--rose-gold-50) z-50 relative"
             aria-label="A note on the way we work"
           >
             <div className={container}>
@@ -301,7 +279,7 @@ export default async function ServicesPage() {
         {lashCards.length > 0 && (
           <section id="lash" className="py-20">
             <div className={container}>
-              <div className="grid lg:grid-cols-[420px_540px] gap-4 justify-between mb-10">
+              <div className="grid lg:grid-cols-[minmax(0,420px)_minmax(0,540px)] gap-4 lg:gap-10 justify-between mb-10">
                 <div>
                   <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--ink-mute) mb-4">
                     II · Lash
@@ -320,19 +298,7 @@ export default async function ServicesPage() {
                 </p>
               </div>
 
-              <div className="service-hover-fade">
-                {lashCards.map((c) => (
-                  <ServiceCardClient
-                    key={c.num}
-                    num={c.num}
-                    name={c.name}
-                    desc={c.desc}
-                    meta={c.meta}
-                    serviceId={c.serviceId}
-                    variationId={c.variationId}
-                  />
-                ))}
-              </div>
+              <ServiceGrid cards={lashCards} />
             </div>
           </section>
         )}
@@ -361,19 +327,7 @@ export default async function ServicesPage() {
                 </p>
               </div>
 
-              <div className="service-hover-fade">
-                {extrasCards.map((c) => (
-                  <ServiceCardClient
-                    key={c.num}
-                    num={c.num}
-                    name={c.name}
-                    desc={c.desc}
-                    meta={c.meta}
-                    serviceId={c.serviceId}
-                    variationId={c.variationId}
-                  />
-                ))}
-              </div>
+              <ServiceGrid cards={extrasCards} />
             </div>
           </section>
         )}

@@ -1,6 +1,7 @@
 // components/about.tsx
 import Image from "next/image";
 import Button from "@/components/button";
+import FramedPhoto from "@/components/framed-photo";
 import homeImageOne from "@/public/images/jackie-profile.jpg";
 import homeImageTwo from "@/public/images/moxie-home-room-one.jpg";
 import homeImageThree from "@/public/images/moxie-home-room-two.jpg";
@@ -11,50 +12,39 @@ export default function About() {
       id="About"
       tabIndex={-1}
       aria-label="About section"
-      className="py-32 lg:py-40 border-t border-(--line-soft)"
+      className="py-32 lg:py-40 rule-fade border-t border-(--line-soft)"
     >
       <div className="max-w-335 mx-auto px-10 max-[720px]:px-5.5">
-        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-16 items-center">
-          {/* ── Offset duo ─────────────────────────────────────────────── */}
-          <div
-            aria-hidden="true"
-            className="relative aspect-4/5 w-[90%] max-w-140 mx-auto lg:mx-0"
-          >
-            {/* Large image — studio interior */}
-            <div className="absolute inset-0 overflow-hidden rounded-xl lg:rounded-[64px] border border-l-8 border-(--accent) shadow-xl">
+        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-12 xl:gap-18 items-center">
+          {/* ── Petals ─────────────────────────────────────────────────── */}
+          <div className="petals">
+            <FramedPhoto className="petals-jackie">
+              <Image
+                src={homeImageOne}
+                alt="Jackie Schult, founder of Moxie Beauty Studio"
+                fill
+                className="object-cover"
+                sizes="(max-width: 720px) 80vw, 480px"
+              />
+            </FramedPhoto>
+            <FramedPhoto lean="right" className="petals-logo">
               <Image
                 src={homeImageTwo}
                 alt="Interior of one of Moxie Beauty Studio's treatment rooms"
                 fill
                 className="object-cover"
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                loading="lazy"
+                sizes="(max-width: 720px) 45vw, 260px"
               />
-            </div>
-
-            {/* Small inset image — Jackie portrait, tucked over bottom-right corner */}
-            <div className="absolute aspect-3/4.5 w-1/2 -bottom-12 -right-6 overflow-hidden border border-r-8 border-(--accent) rounded-xl lg:rounded-2xl lg:rounded-br-[48px] z-10 shadow-xl">
-              <Image
-                src={homeImageOne}
-                alt="Jackie Schult, founder of Moxie Beauty Studio"
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 27vw, 14vw"
-                loading="lazy"
-              />
-            </div>
-
-            {/* Small inset image — Jackie portrait, tucked over bottom-right corner */}
-            <div className="absolute aspect-4/3 w-2/3 -bottom-4 -left-6 overflow-hidden border border-l-8 border-(--accent) rounded-xl lg:rounded-2xl lg:rounded-bl-[64px] shadow-xl">
+            </FramedPhoto>
+            <FramedPhoto className="petals-blooms">
               <Image
                 src={homeImageThree}
                 alt="Interior of another one of Moxie Beauty Studio's treatment rooms"
                 fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 27vw, 14vw"
-                loading="lazy"
+                className="object-cover"
+                sizes="(max-width: 720px) 60vw, 380px"
               />
-            </div>
+            </FramedPhoto>
           </div>
 
           {/* ── Body ───────────────────────────────────────────────────── */}
@@ -92,7 +82,7 @@ export default function About() {
             </p>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 mt-10 pt-7 border-t border-(--line)">
+            <div className="grid grid-cols-3 gap-6 mt-10 pt-7 rule-fade border-t border-(--line)">
               <div>
                 <div className="font-nyght text-[40px] leading-none text-(--foreground)">
                   Est.{" "}

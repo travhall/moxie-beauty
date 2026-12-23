@@ -428,42 +428,28 @@ body:has(#booking-iframe) [data-back-to-top] {
   animation-delay: var(--drawer-delay, 0s);
 }
 
-/* ---------- Marquee ticker ---------- */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+/* Content separators: gold in the middle, fading out at both ends. Add
+   .rule-fade to a rule between content, not to the edge of a tinted band. */
+.rule-fade {
+  border-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--accent) 50%,
+      transparent
+    )
+    1;
 }
-.marquee-ticker {
-  color: var(--ink-soft);
-  overflow: hidden;
-  padding: 8px 0;
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
-}
-.marquee-ticker-track {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  animation: marquee 30s linear infinite;
-  font-family: var(--font-nyght-italic);
-  font-size: clamp(16px, 2vw, 24px);
-  font-style: italic;
-  color: var(--ink-soft);
-  letter-spacing: 0.05em;
-}
-.marquee-dot {
-  display: inline-flex;
-  width: 4px;
-  height: 4px;
-  min-width: 4px;
-  background: var(--accent);
-  border-radius: 50%;
-  margin: 0 20px;
-  transform: translateY(-1px);
+
+/* Quieter rules for a dense page: gold starts at the left and fades out, the
+   same as .open-line. Put .rule-lead on a wrapper (Contact uses it). */
+.rule-lead .rule-fade {
+  border-image: linear-gradient(
+      90deg,
+      var(--accent),
+      color-mix(in oklab, var(--accent) 22%, transparent) 45%,
+      transparent
+    )
+    1;
 }
 
 /* ---------- FAQ accordion ---------- */
@@ -488,6 +474,481 @@ details.faq-item[open] .faq-chev {
   /* 0.7 is the lowest step that keeps muted text at 4.5:1 in both themes */
   opacity: 0.7;
 }
+
+/* ---------- Information sections ---------- */
+/* A leaf-shaped band for things to know, with the gradient line along its
+   top and bottom; .open-line is one entry inside it. */
+.info-band {
+  position: relative;
+  margin-block: 24px;
+  padding-block: 60px;
+  border-radius: 72px 0;
+  background: color-mix(in oklab, var(--foreground) 3%, transparent);
+}
+@media (min-width: 721px) {
+  .info-band {
+    padding-block: 88px;
+    border-radius: 140px 0;
+  }
+}
+.info-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1.5px 0;
+  background: linear-gradient(
+    115deg,
+    var(--accent),
+    transparent 34%,
+    transparent 66%,
+    var(--accent)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* Page hero: the leaf panel's bottom edge only, sweeping bottom right. No line
+   or sweep on top; the tint fades in so it leaves no edge under the header. */
+.info-band.hero-band {
+  margin-block: 0 24px;
+  padding-block: 56px 72px;
+  border-radius: 0 0 72px 0;
+  background: linear-gradient(
+    transparent,
+    color-mix(in oklab, var(--foreground) 3%, transparent) 180px
+  );
+}
+@media (min-width: 721px) {
+  .info-band.hero-band {
+    margin-block: 0 48px;
+    padding-block: 72px 112px;
+    border-radius: 0 0 140px 0;
+  }
+}
+.info-band.hero-band::after {
+  padding: 0 0 1.5px;
+}
+.open-line {
+  position: relative;
+  padding-top: 20px;
+}
+.open-line::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in oklab, var(--accent) 22%, transparent) 45%,
+    transparent
+  );
+}
+
+/* ---------- Page header facts ---------- */
+/* Two rows of two, divided by lines that fade out at the ends and stop
+   short of a star in the middle. --gap is the clearing around the star. */
+.fact-cross {
+  --gap: 18px;
+  position: relative;
+  text-align: center;
+}
+.fact-cross dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+}
+.fact-cross dl > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 8px;
+}
+.fact-cross::before,
+.fact-cross::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.fact-cross::before {
+  inset: 50% 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent) 38%,
+    transparent calc(50% - var(--gap)),
+    transparent calc(50% + var(--gap)),
+    var(--accent) 62%,
+    transparent
+  );
+}
+.fact-cross::after {
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: linear-gradient(
+    transparent,
+    var(--accent) 30%,
+    transparent calc(50% - var(--gap)),
+    transparent calc(50% + var(--gap)),
+    var(--accent) 70%,
+    transparent
+  );
+}
+.fact-cross-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  translate: -50% -50%;
+  color: var(--accent);
+}
+
+/* ---------- Framed petal photos ---------- */
+/* Leaf-shaped photo with the service cards' gradient line floating just
+   outside it (the line itself is under "Gradient edge"). --petal is the big
+   curve, --nib the small one. */
+.framed {
+  --petal: clamp(44px, 16cqw, 88px);
+  --nib: 10px;
+  --gap: clamp(4px, 0.45vw, 6px);
+  --line: 1.5px;
+  /* Big curves cut off the gradient's brightest end, so hold it further in */
+  --edge-hold: 6%;
+  position: relative;
+  container-type: inline-size;
+}
+.framed-right {
+  --edge-angle: 225deg;
+}
+.framed-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--petal) var(--nib);
+  background: var(--bg-soft);
+}
+.framed::after {
+  inset: calc(-1 * (var(--gap) + var(--line)));
+  border-radius: calc(var(--petal) + var(--gap) + var(--line))
+    calc(var(--nib) + var(--gap) + var(--line));
+}
+.framed-right .framed-photo {
+  border-radius: var(--nib) var(--petal);
+}
+.framed-right::after {
+  border-radius: calc(var(--nib) + var(--gap) + var(--line))
+    calc(var(--petal) + var(--gap) + var(--line));
+}
+
+/* Home "About": three petals curving toward each other, with deeper curves
+   than a single photo so the shapes read as one group. */
+.petals {
+  position: relative;
+  width: 100%;
+  max-width: 38.75rem;
+  aspect-ratio: 632 / 652;
+  margin-inline: auto;
+}
+.petals > .framed {
+  position: absolute;
+  height: 44.33%;
+  --edge-hold: 14%;
+}
+.petals > .petals-jackie {
+  left: 3.64%;
+  top: 3.53%;
+  width: 46.84%;
+  height: 92.94%;
+  --petal: 68.6cqw;
+}
+.petals > .petals-logo {
+  left: 54.9%;
+  top: 3.53%;
+  width: 41.46%;
+  --petal: 54.6cqw;
+}
+.petals > .petals-blooms {
+  left: 54.9%;
+  top: 52.15%;
+  width: 41.46%;
+  --petal: 54.6cqw;
+}
+
+/* The two corners that meet in the middle are gentler, to close up the space */
+.petals > .petals-logo,
+.petals > .petals-blooms {
+  --inner: 28cqw;
+}
+.petals > .petals-logo .framed-photo {
+  border-bottom-left-radius: var(--inner);
+}
+.petals > .petals-logo::after {
+  border-bottom-left-radius: calc(var(--inner) + var(--gap) + var(--line));
+}
+.petals > .petals-blooms .framed-photo {
+  border-top-left-radius: var(--inner);
+}
+.petals > .petals-blooms::after {
+  border-top-left-radius: calc(var(--inner) + var(--gap) + var(--line));
+}
+
+/* ---------- Service cards ---------- */
+.service-grid {
+  --card: color-mix(in oklab, white 50%, var(--background));
+  --wash: var(--rose-gold-100);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.dark .service-grid {
+  --card: color-mix(in oklab, var(--foreground) 4%, var(--background));
+  --wash: var(--rose-gold-700);
+}
+@media (min-width: 640px) {
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Home preview: three across, with long descriptions trimmed */
+@media (min-width: 1024px) {
+  .service-grid.service-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.service-grid-three .service-card-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* Leaf shape: big corners top-left and bottom-right */
+.service-card {
+  --corner: 36px;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: flex;
+  border-radius: var(--corner) 10px;
+  text-align: left;
+  cursor: pointer;
+  background:
+    radial-gradient(
+      130% 120% at 0% 0%,
+      color-mix(in oklab, var(--wash) 30%, transparent),
+      transparent 55%
+    ),
+    var(--card);
+  transition:
+    border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    translate 0.3s ease;
+}
+/* Cursor glow */
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    280px circle at var(--glow-x, 30%) var(--glow-y, 30%),
+    color-mix(in oklab, var(--accent) 22%, transparent),
+    transparent 70%
+  );
+}
+/* Gradient edge, shared with framed photos: a hairline that is brightest on
+   the two big corners and nearly gone between them */
+.service-card::after {
+  inset: 0;
+  border-radius: inherit;
+}
+.service-card::after,
+.framed::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  padding: 1.5px;
+  background: linear-gradient(
+    var(--edge-angle, 135deg),
+    var(--accent) var(--edge-hold, 0%),
+    color-mix(in oklab, var(--accent) 22%, transparent) 32%,
+    color-mix(in oklab, var(--accent) 12%, transparent) 68%,
+    var(--accent) calc(100% - var(--edge-hold, 0%))
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.service-card:focus-visible {
+  --corner: 60px;
+}
+.service-card:focus-visible::before {
+  opacity: 1;
+}
+.service-card:active {
+  translate: 0 1px;
+}
+
+.service-card-body {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "name price"
+    "desc price"
+    "desc arrow";
+  column-gap: 24px;
+  padding: 30px 30px 22px;
+}
+.service-card-name {
+  grid-area: name;
+  font-size: 28px;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: var(--foreground);
+  transition: color 0.3s ease;
+}
+.service-card-desc {
+  grid-area: desc;
+  max-width: 60ch;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.service-card-price {
+  grid-area: price;
+  text-align: right;
+  white-space: nowrap;
+}
+.service-card-amount {
+  display: block;
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--foreground);
+}
+.service-card-amount i {
+  font-size: 15px;
+  color: var(--ink-mute);
+}
+.service-card-amount-flat {
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--accent-text);
+}
+.service-card-detail {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.service-card-arrow {
+  grid-area: arrow;
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-mute);
+  transition:
+    translate 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+/* Sits across the card's top edge */
+.service-card-badge {
+  position: absolute;
+  top: -10px;
+  left: 34px;
+  z-index: 1;
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: var(--accent-text);
+  color: var(--background);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .service-card:hover {
+    --corner: 60px;
+  }
+  .service-card:hover::before {
+    opacity: 1;
+  }
+  .service-card:hover .service-card-name {
+    color: var(--accent);
+  }
+  .service-card:hover .service-card-arrow {
+    translate: 3px -3px;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--background);
+  }
+}
+
+/* Narrow cards move the price to the bottom row so names have room */
+@container (max-width: 439px) {
+  .service-card-body {
+    grid-template-areas:
+      "name name"
+      "desc desc"
+      "price arrow";
+    padding: 24px 22px 18px;
+  }
+  .service-card-name {
+    font-size: 24px;
+  }
+  .service-card-price {
+    align-self: end;
+    margin-top: 16px;
+    text-align: left;
+  }
+  .service-card-amount {
+    font-size: 28px;
+  }
+}
+
+/* The extra card that completes an odd-numbered row */
+.service-card-invite {
+  --card: color-mix(in oklab, var(--wash) 55%, var(--background));
+}
+.service-card-invite .service-card-body {
+  grid-template-areas:
+    "name name"
+    "desc desc"
+    ". arrow";
+}
+
 .faq-chev {
   transition: transform 0.3s ease;
   display: inline-flex;
@@ -560,9 +1021,6 @@ body {
   }
   .step-content-enter,
   .step-content-exit {
-    animation: none !important;
-  }
-  .marquee-ticker-track {
     animation: none !important;
   }
   .theme-thumb-squish {

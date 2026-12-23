@@ -1,14 +1,9 @@
 import Button from "./button";
-import ServiceRowsClient from "./service-rows-client";
+import ServiceCardClient, { type ServiceCardData } from "./service-card-client";
 import {
   getSquareServicesSafe,
-  formatPrice,
-  formatDuration,
-  lowestPrice,
-  primaryDuration,
+  cardMeta,
   prefillVariationId,
-  isComplimentary,
-  type SquareService,
 } from "@/lib/square";
 import { FALLBACK_SERVICES } from "@/lib/fallback-services";
 
@@ -21,26 +16,6 @@ const TEASER_SERVICE_IDS = [
   "first-visit-consult",
 ];
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-/** Build the meta pills for a live Square service. */
-function buildMeta(svc: SquareService) {
-  const price = lowestPrice(svc.variations);
-  const duration = primaryDuration(svc.variations);
-  const meta: { label: string; value: string }[] = [];
-
-  if (isComplimentary(svc.variations))
-    meta.push({ label: "Price", value: "Complimentary" });
-  else if (price != null)
-    meta.push({ label: "From", value: formatPrice(price) });
-  else meta.push({ label: "Price", value: "Ask us" });
-
-  if (duration != null)
-    meta.push({ label: "Duration", value: formatDuration(duration) });
-
-  return meta;
-}
-
 // ── Section ───────────────────────────────────────────────────────────────────
 
 export default async function Services() {
@@ -49,29 +24,25 @@ export default async function Services() {
   const useLive = liveServices.length > 0;
 
   // First 6 live services, or hardcoded fallback
-  const fallbackDisplayServices = TEASER_SERVICE_IDS.map((id, i) => {
-    const svc = FALLBACK_SERVICES.find((s) => s.id === id);
-    if (!svc) throw new Error(`Unknown fallback service id: ${id}`);
-    return {
-      num: String(i + 1).padStart(2, "0"),
-      name: svc.name,
-      desc: svc.teaserDesc ?? svc.desc,
-      meta: svc.teaserMeta ?? [],
-      serviceId: null,
-      variationId: null,
-    };
-  });
-
-  const displayServices = useLive
-    ? liveServices.slice(0, 6).map((svc, i) => ({
-        num: String(i + 1).padStart(2, "0"),
+  const displayServices: ServiceCardData[] = useLive
+    ? liveServices.slice(0, 6).map((svc) => ({
         name: svc.name,
         desc: svc.description,
-        meta: buildMeta(svc),
+        meta: cardMeta(svc.variations),
         serviceId: svc.id,
         variationId: prefillVariationId(svc.variations),
       }))
-    : fallbackDisplayServices;
+    : TEASER_SERVICE_IDS.map((id) => {
+        const svc = FALLBACK_SERVICES.find((s) => s.id === id);
+        if (!svc) throw new Error(`Unknown fallback service id: ${id}`);
+        return {
+          name: svc.name,
+          desc: svc.teaserDesc ?? svc.desc,
+          meta: svc.cardMeta,
+          serviceId: null,
+          variationId: null,
+        };
+      });
 
   return (
     <section
@@ -108,8 +79,12 @@ export default async function Services() {
           {/* cSpell:ignore shouldn */}
         </div>
 
-        {/* ── Service rows — 2-col grid ───────────────────────────────── */}
-        <ServiceRowsClient services={displayServices} />
+        {/* ── Service cards — three across on desktop ─────────────────── */}
+        <div className="service-grid service-grid-three service-hover-fade">
+          {displayServices.map((svc) => (
+            <ServiceCardClient key={svc.serviceId ?? svc.name} {...svc} />
+          ))}
+        </div>
 
         {/* ── Footer CTA ───────────────────────────────────────────────── */}
         <div className="mt-12">

@@ -1,11 +1,12 @@
 "use client";
 
+import type { PointerEvent } from "react";
 import { useBooking } from "@/context/BookingContext";
 import DiagArrow from "./icons/DiagArrow";
 import { parseBadge } from "@/lib/parse-badge";
+import { splitCardMeta } from "@/lib/card-meta";
 
 export interface ServiceCardData {
-  num: string;
   name: string;
   desc: string;
   meta: string[];
@@ -15,8 +16,15 @@ export interface ServiceCardData {
   variationId: string | null;
 }
 
+/** Lets the card's glow follow the cursor. */
+function trackPointer(event: PointerEvent<HTMLElement>) {
+  const card = event.currentTarget;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty("--glow-x", `${event.clientX - box.left}px`);
+  card.style.setProperty("--glow-y", `${event.clientY - box.top}px`);
+}
+
 export default function ServiceCardClient({
-  num,
   name,
   desc,
   meta,
@@ -26,6 +34,7 @@ export default function ServiceCardClient({
   const { openBooking } = useBooking();
 
   const { badge, displayName } = parseBadge(name);
+  const { price, details } = splitCardMeta(meta);
 
   return (
     <button
@@ -37,38 +46,38 @@ export default function ServiceCardClient({
           variationId ?? undefined,
         )
       }
-      className="group flex items-start gap-5 py-7 border-b border-(--line-soft) w-full text-left cursor-pointer bg-transparent px-4 -mx-4 rounded-xl hover:bg-[linear-gradient(to_right,transparent,var(--bg-soft)_15%,var(--bg-soft)_85%,transparent)] transition-all duration-300"
+      onPointerMove={trackPointer}
+      className="service-card"
     >
-      <span
-        className="font-nyght-bold text-[11px] tracking-[0.25em] text-(--ink-mute) mt-1 min-w-5.5"
-        aria-hidden="true"
-      >
-        {num}
-      </span>
       <span className="sr-only">Book </span>
-      <div className="flex-1 min-w-0">
-        {badge && (
-          <span className="inline-block mb-2 px-2.5 py-1 rounded-full bg-(--accent)/15 text-(--accent-text) text-[10px] font-nyght-bold tracking-[0.15em] uppercase">
-            {badge}
-          </span>
-        )}
-        <h3 className="font-nyght text-2xl md:text-3xl text-(--foreground) mb-2 group-hover:text-(--accent) transition-all duration-300">
-          {displayName}
-        </h3>
-        <p className="text-sm text-(--ink-soft) leading-relaxed mb-4 text-pretty">
-          {desc}
-        </p>
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-(--ink-mute)">
-          {meta.map((m, i) => (
-            <span key={i}>{m}</span>
+      {badge && (
+        <span className="service-card-badge font-nyght-bold">{badge}</span>
+      )}
+      <span className="service-card-body">
+        <h3 className="service-card-name font-nyght">{displayName}</h3>
+        <span className="service-card-desc">{desc}</span>
+        <span className="service-card-price">
+          {price && (
+            <span
+              className={
+                price.from
+                  ? "service-card-amount font-nyght"
+                  : "service-card-amount service-card-amount-flat font-nyght-italic"
+              }
+            >
+              {price.from && <i className="font-nyght-italic">from</i>}{" "}
+              {price.value}
+            </span>
+          )}
+          {details.map((detail) => (
+            <span key={detail} className="service-card-detail">
+              {detail}
+            </span>
           ))}
-        </div>
-      </div>
-      <span
-        className="shrink-0 mt-1 w-9 h-9 rounded-full border border-(--line) flex items-center justify-center text-(--ink-mute) group-hover:border-(--accent) group-hover:text-(--accent) transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-        aria-hidden="true"
-      >
-        <DiagArrow />
+        </span>
+        <span className="service-card-arrow" aria-hidden="true">
+          <DiagArrow />
+        </span>
       </span>
     </button>
   );

@@ -6,6 +6,7 @@ import {
   primaryDuration,
   prefillVariationId,
   isComplimentary,
+  cardMeta,
   serviceFacts,
   groupServices,
   getSquareServicesSafe,
@@ -210,5 +211,26 @@ describe("getSquareServicesSafe", () => {
     );
 
     errorSpy.mockRestore();
+  });
+});
+
+describe("cardMeta", () => {
+  it("gives the lowest price and the duration", () => {
+    expect(
+      cardMeta([
+        makeVariation({ priceCents: 9900, durationMs: 75 * 60_000 }),
+        makeVariation({ priceCents: 12000 }),
+      ]),
+    ).toEqual(["From $99", "1 hr 15 min"]);
+  });
+
+  it("says Complimentary for a free service", () => {
+    expect(cardMeta([makeVariation({ priceCents: 0 })])).toEqual([
+      "Complimentary",
+    ]);
+  });
+
+  it("asks the client to ask when there is no price", () => {
+    expect(cardMeta([makeVariation()])).toEqual(["Ask us"]);
   });
 });

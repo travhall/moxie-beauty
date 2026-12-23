@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Link } from "next-view-transitions";
 import Appointments from "@/components/appointments";
 import Breadcrumbs from "@/components/breadcrumbs";
-import FactStrip from "@/components/fact-strip";
+import PageIntro from "@/components/page-intro";
+import FramedPhoto from "@/components/framed-photo";
 import DiagArrow from "@/components/icons/DiagArrow";
 import { siteConfig } from "@/lib/site-config";
 import { containerClass } from "@/lib/layout";
@@ -35,6 +37,86 @@ export const metadata: Metadata = {
   },
 };
 
+/* ── Before you arrive ─────────────────────────────────────────────────── */
+const prepNotes = [
+  {
+    service: "Every visit",
+    meta: "All services",
+    items: [
+      "Arrive a few minutes early, settle in, and make yourself comfortable",
+      "To keep things calm for all guests, we kindly ask that children not accompany you",
+      "Allergies, sensitivities, or concerns? Let us know ahead of time",
+    ],
+  },
+  {
+    service: "Lash Extensions",
+    meta: "Up to 2 hours for a full set",
+    items: [
+      "Arrive with completely clean lashes — no mascara, no residue, including bottom lashes",
+      "Limit caffeine beforehand if it makes you jittery; it helps you stay still",
+    ],
+  },
+  {
+    service: "Lash Fills",
+    meta: "30 – 75 min",
+    items: [
+      "Clean lashes required — no mascara or product residue",
+      "1-week fill: 30 min · 2-week: 60 min · 3-week: 75 min",
+      "Not sure you have enough lashes for a fill? Text us a photo first",
+    ],
+  },
+  {
+    service: "Lash Lift & Tint",
+    meta: "90 minutes",
+    items: [
+      "Come with clean lashes, free of mascara and residue",
+      "Limit caffeine if it makes you jittery",
+    ],
+  },
+  {
+    service: "Brow Lamination",
+    meta: "Bring your brow makeup",
+    items: [
+      "Wear your usual brow makeup — it helps us see what you like",
+      "Avoid retinol and retinoid products for at least 3 days prior",
+      "No Accutane use within the past 6 months",
+    ],
+  },
+  {
+    service: "Microblading",
+    meta: "About two weeks of healing",
+    items: [
+      "A consultation is recommended before your first appointment",
+      "Brow shape, color, and treatment are customized to your features",
+      "Keep dry for the first 3 days; avoid swimming and heavy sweating while healing",
+      "A perfecting touch-up is recommended 6–8 weeks later",
+    ],
+  },
+];
+// cSpell:ignore retinoid
+
+/* ── Change of plans — wording follows app/policies ────────────────────── */
+const planNotes = [
+  {
+    label: "Cancelling",
+    lead: "Need to",
+    accent: "cancel?",
+    body: "Give at least 24 hours’ notice. Later cancellations are charged 50% of the service fee.",
+  },
+  {
+    label: "Arrival",
+    lead: "Running",
+    accent: "late?",
+    body: "Your service may be shortened. At 15 minutes or more, you may be asked to reschedule.",
+  },
+  {
+    label: "Payment",
+    lead: "Cash or",
+    accent: "card.",
+    body: "Cash and credit cards are accepted. A card is required to hold your appointment.",
+  },
+];
+
 /* ── Page ──────────────────────────────────────────────────────────────── */
 
 export default function VisitPage() {
@@ -44,39 +126,35 @@ export default function VisitPage() {
     <>
       <main>
         {/* ── Page hero ─────────────────────────────────────────────────── */}
-        <section className="pt-14 pb-16 border-b border-(--line-soft)">
+        <section className="info-band hero-band">
           <div className={container}>
             <Breadcrumbs page="Your Visit" href="/visit" />
 
-            <div className="grid lg:grid-cols-[1fr_1fr] xl:grid-cols-[1fr_540px] gap-10 mb-16">
-              <h1 className="font-nyght text-6xl lg:text-7xl leading-[0.95] tracking-[-0.02em]">
-                Your appointment,
-                <br />
-                start to{" "}
-                <em className="font-nyght-italic text-(--accent)">finish.</em>
-              </h1>
-              <p className="text-lg text-(--ink-soft) leading-relaxed self-end text-pretty">
-                Every appointment is thoughtfully tailored to the service
-                you&apos;re receiving and the experience you prefer. Here&apos;s
-                what you can expect from booking to checkout.
-              </p>
-            </div>
-
-            {/* Fact strip */}
-            <FactStrip
-              size="sm"
-              items={[
-                { k: "Booking", v: "By Square" },
-                { k: "Studio", v: siteConfig.hours.display },
+            <PageIntro
+              title={
+                <>
+                  Your appointment,
+                  <br />
+                  start to{" "}
+                  <em className="font-nyght-italic text-(--accent)">finish.</em>
+                </>
+              }
+              lead={
+                <>
+                  Every appointment is thoughtfully tailored to the service
+                  you&apos;re receiving and the experience you prefer. Here&apos;s
+                  what you can expect from booking to checkout.
+                </>
+              }
+              facts={[
+                { k: "Booking", v: "Online via Square" },
+                { k: "To cancel", v: "24 hours’ notice" },
+                { k: "Payment", v: "Cash or card" },
                 {
-                  k: "Consults",
-                  v: <em className="font-nyght-italic">Complimentary</em>,
-                },
-                {
-                  k: "Sessions",
+                  k: "Parking",
                   v: (
                     <span>
-                      30 – 150 <em className="font-nyght-italic">min</em>
+                      <em className="font-nyght-italic text-(--accent-text)">Free</em>, out front
                     </span>
                   ),
                 },
@@ -86,10 +164,10 @@ export default function VisitPage() {
         </section>
 
         {/* ── Journey steps ─────────────────────────────────────────────── */}
-        <section className="py-20">
+        <section className="pt-20 pb-6">
           <div className={container}>
             {/* Step 01 — Book */}
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14 border-b border-(--line-soft)">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14 rule-fade border-b border-(--line-soft)">
               <div>
                 <p className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) mb-5">
                   01 · Book
@@ -112,10 +190,7 @@ export default function VisitPage() {
                   guide you toward the best option for your goals.
                 </p>
               </div>
-              <div
-                className="relative rounded-3xl overflow-hidden aspect-4/3 bg-(--bg-soft) border border-r-8 border-(--accent) shadow-xl"
-                style={{ borderRadius: "16px 48px 16px 48px" }}
-              >
+              <FramedPhoto lean="right" className="aspect-4/3">
                 <Image
                   src="/images/moxie-visit-flowers.jpg"
                   alt="Preparing for your appointment"
@@ -124,10 +199,10 @@ export default function VisitPage() {
                   className="object-cover"
                   loading="eager"
                 />
-              </div>
+              </FramedPhoto>
             </div>
             {/* Step 02 — Prepare */}
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14 border-b border-(--line-soft)">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14">
               <div className="lg:order-2">
                 <p className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) mb-5">
                   02 · Prepare
@@ -149,10 +224,7 @@ export default function VisitPage() {
                   the studio — easy from the moment you arrive.
                 </p>
               </div>
-              <div
-                className="relative rounded-3xl overflow-hidden aspect-4/3 bg-(--bg-soft) lg:order-1 border border-l-8 border-(--accent) shadow-xl"
-                style={{ borderRadius: "48px 16px 48px 16px" }}
-              >
+              <FramedPhoto className="lg:order-1 aspect-4/3">
                 <Image
                   src="/images/moxie-visit-neon.jpg"
                   alt="Interior of Moxie Beauty Studio, with a Vermeer print on the wall"
@@ -160,113 +232,60 @@ export default function VisitPage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center"
                 />
-              </div>
+              </FramedPhoto>
             </div>
-            {/* Service prep grid ───────────────────────────────────────── */}
-            <div className="py-14 border-b border-(--line-soft)">
-              <div className="mb-10">
-                <p className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) mb-5">
-                  Before you arrive
-                </p>
-                <div className="grid lg:grid-cols-[1fr_540px] gap-6">
-                  <h2 className="font-nyght text-4xl md:text-5xl leading-tight text-balance">
-                    A little prep goes a{" "}
-                    <em className="font-nyght-italic text-(--accent)">
-                      long way.
-                    </em>
-                  </h2>
-                  <p className="text-(--ink-soft) leading-relaxed self-end text-pretty">
-                    Each service has a short list of things to know before you
-                    come in. None of it is complicated — but a few of these make
-                    a real difference to how your appointment goes.
-                  </p>
-                </div>
-              </div>
+          </div>
+        </section>
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-(--line-soft)/80 rounded-2xl overflow-hidden border border-b-8 border-(--line-soft)">
-                {[
-                  {
-                    service: "Lash Extensions",
-                    items: [
-                      "Arrive with completely clean lashes — no mascara, no residue, including bottom lashes",
-                      "Limit caffeine beforehand if it makes you jittery; it helps you stay still",
-                      "Plan for up to 2 hours for a full set",
-                      "Make childcare arrangements in advance",
-                    ],
-                  },
-                  {
-                    service: "Lash Fills",
-                    items: [
-                      "Clean lashes required — no mascara or product residue",
-                      "1-week fill: plan 30 min · 2-week fill: 60 min · 3-week fill: 75 min",
-                      "If you're unsure whether you have enough lashes for a fill, text us a photo first",
-                    ],
-                  },
-                  {
-                    service: "Lash Lift & Tint",
-                    items: [
-                      "Come with clean lashes, free of mascara and residue",
-                      "Limit caffeine if it makes you jittery",
-                      "Plan for 90 minutes",
-                      "Make childcare arrangements in advance",
-                    ],
-                  },
-                  {
-                    service: "Microblading",
-                    items: [
-                      "A consultation is recommended prior to booking your initial appointment to discuss your goals and determine if the service is right for you",
-                      "Brow shape, color selection, and treatment recommendations will be customized to your unique features and desired outcome",
-                      "Plan for approximately two weeks of healing following your appointment",
-                      "Swimming, excessive sweating, and direct water exposure should be avoided during healing — keep dry for the first 3 days",
-                      "A perfecting touch-up is recommended 6–8 weeks after your initial service for the best long-term results",
-                    ],
-                  },
-                  {
-                    service: "Brow Lamination",
-                    items: [
-                      "Wear your usual brow makeup to your appointment — it helps us see what you like",
-                      "Avoid retinol and retinoid products for at least 3 days prior",
-                      "No Accutane use within the past 6 months",
-                      "Make childcare arrangements in advance",
-                    ],
-                  },
-                  {
-                    service: "All Services",
-                    items: [
-                      "Arrive a few minutes early, settle in, and make yourself comfortable",
-                      "To help maintain a calm and relaxing environment for all guests, we kindly ask that children not accompany you to your appointment",
-                      "If you have any allergies, sensitivities, or concerns, please let us know ahead of time so we can best accommodate your needs",
-                    ],
-                  },
-                ].map(({ service, items }) => (
-                  <div
-                    key={service}
-                    className="bg-(--background)/80 p-7 lg:p-8"
-                  >
-                    <h3 className="font-nyght text-xl md:text-2xl text-(--foreground) mb-4 leading-snug">
-                      {service}
-                    </h3>
-                    <ul className="space-y-2">
-                      {items.map((item) => (
-                        <li
-                          key={item}
-                          className="flex gap-2.5 text-sm text-(--ink-soft) text-pretty"
-                        >
-                          <span
-                            className="mt-1.5 w-1 h-1 rounded-full bg-(--accent) shrink-0"
-                            aria-hidden="true"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+        {/* ── Before you arrive ─────────────────────────────────────────── */}
+        <section className="info-band">
+          <div className={container}>
+            <p className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) mb-5">
+              Before you arrive
+            </p>
+            <h2 className="font-nyght text-4xl md:text-5xl leading-tight text-balance mb-5">
+              A little prep goes a{" "}
+              <em className="font-nyght-italic text-(--accent)">long way.</em>
+            </h2>
+            <p className="text-(--ink-soft) leading-relaxed max-w-[52ch] mb-10">
+              Find your service. A few of these make a real difference to how
+              your appointment goes.
+            </p>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
+              {prepNotes.map(({ service, meta, items }) => (
+                <div key={service} className="open-line">
+                  <h3 className="font-nyght text-xl md:text-2xl leading-snug mb-2">
+                    {service}
+                  </h3>
+                  <p className="text-[11px] tracking-[0.14em] uppercase text-(--accent-text) mb-3.5">
+                    {meta}
+                  </p>
+                  <ul className="space-y-2">
+                    {items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-2.5 text-sm text-(--ink-soft) text-pretty"
+                      >
+                        <span
+                          className="mt-1.5 w-1 h-1 rounded-full bg-(--accent) shrink-0"
+                          aria-hidden="true"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-            {/* cSpell:ignore retinoid */}
+          </div>
+        </section>
+
+        {/* ── Journey steps, continued ──────────────────────────────────── */}
+        <section className="py-6">
+          <div className={container}>
             {/* Step 03 — During */}
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14 border-b border-(--line-soft)">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14 rule-fade border-b border-(--line-soft)">
               <div>
                 <p className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) mb-5">
                   03 · During
@@ -288,10 +307,7 @@ export default function VisitPage() {
                   you.
                 </p>
               </div>
-              <div
-                className="relative rounded-3xl overflow-hidden aspect-4/3 bg-(--bg-soft) border border-r-8 border-(--accent) shadow-xl"
-                style={{ borderRadius: "16px 48px 16px 48px" }}
-              >
+              <FramedPhoto lean="right" className="aspect-4/3">
                 <Image
                   src="/images/moxie-visit-vermeer.jpg"
                   alt="During your appointment"
@@ -299,7 +315,7 @@ export default function VisitPage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center"
                 />
-              </div>
+              </FramedPhoto>
             </div>
             {/* Step 04 — Aftercare */}
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14">
@@ -331,10 +347,7 @@ export default function VisitPage() {
                   — we&apos;re here to help.
                 </p>
               </div>
-              <div
-                className="relative rounded-3xl overflow-hidden aspect-4/3 bg-(--bg-soft) lg:order-1 border border-l-8 border-(--accent) shadow-xl"
-                style={{ borderRadius: "16px 48px 16px 48px" }}
-              >
+              <FramedPhoto className="lg:order-1 aspect-4/3">
                 <Image
                   src="/images/moxie-visit-plot.jpg"
                   alt="Aftercare instructions"
@@ -342,13 +355,61 @@ export default function VisitPage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center"
                 />
-              </div>
+              </FramedPhoto>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Change of plans ───────────────────────────────────────────── */}
+        {/* The reverse colours of "Finding us" below, in the same layout */}
+        <section className="py-16 bg-(--rose-gold-50) dark:bg-(--background) z-50 relative">
+          <div className={container}>
+            <div className="mb-12">
+              <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--foreground) mb-4">
+                Change of plans
+              </p>
+              <h2 className="font-nyght text-4xl md:text-5xl leading-tight text-balance text-(--foreground) mb-3">
+                If something{" "}
+                <em className="font-nyght-italic text-(--accent)">
+                  comes up.
+                </em>
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 lg:gap-14">
+              {planNotes.map(({ label, lead, accent, body }, i) => (
+                <div key={label}>
+                  <p className="font-nyght-bold text-[10px] tracking-[0.25em] uppercase text-(--foreground) mb-4">
+                    0{i + 1} · {label}
+                  </p>
+                  <h3 className="font-nyght text-xl md:text-2xl text-(--foreground) mb-4 leading-snug">
+                    {lead}{" "}
+                    <em className="font-nyght-italic text-(--accent-text)">
+                      {accent}
+                    </em>
+                  </h3>
+                  <p className="text-sm text-(--foreground) leading-relaxed mb-3 text-pretty">
+                    {body}
+                  </p>
+                  {i === 0 && (
+                    <Link
+                      href="/policies"
+                      className="text-sm font-bold text-(--accent-text) hover:underline underline-offset-4"
+                    >
+                      All studio policies{" "}
+                      <span className="inline-flex align-middle">
+                        <DiagArrow size={13} />
+                      </span>
+                    </Link>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* ── Arrival ───────────────────────────────────────────────────── */}
-        <section className="py-16 bg-(--foreground) dark:bg-(--foreground) border-t border-(--line-soft) z-50 relative">
+        <section className="py-16 bg-(--foreground) dark:bg-(--rose-gold-50) z-50 relative">
           <div className={container}>
             <div className="mb-12">
               <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--background) mb-4">
@@ -370,7 +431,7 @@ export default function VisitPage() {
                   heading: (
                     <span>
                       Look for the{" "}
-                      <em className="font-nyght-italic text-(--rose-gold-300) dark:text-(--rose-gold-500)">
+                      <em className="font-nyght-italic text-(--rose-gold-300) dark:text-(--rose-gold-600)">
                         black door.
                       </em>
                     </span>
@@ -386,7 +447,7 @@ export default function VisitPage() {
                   heading: (
                     <span>
                       Parking is{" "}
-                      <em className="font-nyght-italic text-(--rose-gold-300) dark:text-(--rose-gold-500)">
+                      <em className="font-nyght-italic text-(--rose-gold-300) dark:text-(--rose-gold-600)">
                         easy.
                       </em>
                     </span>
@@ -399,7 +460,7 @@ export default function VisitPage() {
                   heading: (
                     <span>
                       Just{" "}
-                      <em className="font-nyght-italic text-(--rose-gold-300) dark:text-(--rose-gold-500)">
+                      <em className="font-nyght-italic text-(--rose-gold-300) dark:text-(--rose-gold-600)">
                         yourself.
                       </em>
                     </span>
@@ -429,7 +490,7 @@ export default function VisitPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${cta.label} (opens in new tab)`}
-                      className="text-sm font-bold text-(--rose-gold-300) dark:text-(--rose-gold-500) hover:underline underline-offset-4"
+                      className="text-sm font-bold text-(--rose-gold-300) dark:text-(--rose-gold-600) hover:underline underline-offset-4"
                     >
                       {cta.label}{" "}
                       <span className="inline-flex align-middle">

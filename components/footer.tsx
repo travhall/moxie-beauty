@@ -123,7 +123,7 @@ export default async function Footer() {
         </div>
 
         {/* ── Footer foot ─────────────────────────────────────────────── */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 py-6 border-t border-(--line-soft)">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 py-6 rule-fade border-t border-(--line-soft)">
           <p className="text-[11px] text-(--ink-mute)">
             &copy; {year}&nbsp;Moxie Beauty Studio &nbsp;&middot;&nbsp;
             {siteConfig.address.short} &nbsp;&middot;&nbsp;

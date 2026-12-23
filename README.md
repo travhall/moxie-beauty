@@ -58,11 +58,9 @@ moxie-beauty/
 │   ├── icons/
 │   ├── logo.tsx
 │   ├── map.tsx              # Google Maps embed
-│   ├── marquee-ticker.tsx
 │   ├── mesh-gradient.tsx    # Hand-rolled WebGL ambient background (raw WebGL1, no shader library)
 │   ├── navigation.tsx       # Scroll-aware sticky nav, mobile drawer
 │   ├── service-card-client.tsx
-│   ├── service-rows-client.tsx
 │   ├── services.tsx
 │   ├── studio-filmstrip.tsx
 │   └── theme-toggle.tsx

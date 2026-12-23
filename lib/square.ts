@@ -112,6 +112,21 @@ export function isComplimentary(variations: ServiceVariation[]): boolean {
   return prices.length > 0 && prices.every((p) => p === 0);
 }
 
+/** The price and duration lines a service card shows. */
+export function cardMeta(variations: ServiceVariation[]): string[] {
+  const price = lowestPrice(variations);
+  const duration = primaryDuration(variations);
+  const meta = [
+    isComplimentary(variations)
+      ? "Complimentary"
+      : price != null
+        ? `From ${formatPrice(price)}`
+        : "Ask us",
+  ];
+  if (duration != null) meta.push(formatDuration(duration));
+  return meta;
+}
+
 export interface ServiceFacts {
   /** Cheapest paid price across all services; free services don't count. */
   startingPriceCents: number | null;

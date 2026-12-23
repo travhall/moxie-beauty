@@ -2,17 +2,18 @@ import Image from "next/image";
 import HeroImg from "@/public/images/hero-img.jpg";
 import Button from "@/components/button";
 import BookingButton from "@/components/booking-button";
+import FramedPhoto from "@/components/framed-photo";
 import { siteConfig } from "@/lib/site-config";
 
 export default function HeroSection() {
   return (
     <section
-      className="relative min-h-[90vh] flex items-start overflow-hidden"
+      className="info-band hero-band min-h-[calc(100svh-8rem)] flex items-center overflow-hidden"
       id="hero"
       tabIndex={-1}
       aria-label="Hero section"
     >
-      <div className="max-w-335 mx-auto px-10 max-[720px]:px-5.5 w-full relative z-20 py-20">
+      <div className="max-w-335 mx-auto px-10 max-[720px]:px-5.5 w-full relative z-20">
         <div className="flex lg:flex-row-reverse items-center gap-16 xl:gap-24">
           {/* ── Copy ──────────────────────────────────────────────────── */}
           <div className="flex-1 min-w-0 max-w-180">
@@ -95,13 +96,12 @@ export default function HeroSection() {
             className="hidden lg:block shrink-0 w-1/2 max-w-120"
             aria-hidden="true"
           >
-            <div className="aspect-4/5 relative overflow-hidden w-full border border-(--line-soft) rounded-4xl rounded-bl-[240px] shadow-xl">
+            <FramedPhoto lean="right" className="aspect-4/5 w-full">
               <Image
                 src={HeroImg}
                 alt="Close up of a woman's face, who has amazing lashes."
                 fill
-                className="border border-l-16 border-(--accent) object-cover z-0"
-                style={{ borderRadius: "inherit" }}
+                className="object-cover"
                 sizes="(max-width: 1280px) 380px, (max-width: 1536px) 440px, 480px"
                 quality={75}
                 priority={true}
@@ -109,7 +109,7 @@ export default function HeroSection() {
                 placeholder="blur"
                 blurDataURL="data:image/png;base64,L3CFkh^300%LD*W.~BxG00xZ?aNG"
               />
-            </div>
+            </FramedPhoto>
           </div>
         </div>
       </div>

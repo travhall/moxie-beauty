@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Appointments from "@/components/appointments";
 import Breadcrumbs from "@/components/breadcrumbs";
-import FactStrip from "@/components/fact-strip";
-import MarqueeTicker from "@/components/marquee-ticker";
+import PageIntro from "@/components/page-intro";
 import Map from "@/components/map";
 import { siteConfig } from "@/lib/site-config";
 import { containerClass } from "@/lib/layout";
@@ -141,48 +140,50 @@ export default function ContactPage() {
 
   return (
     <>
-      <main>
+      <main className="rule-lead">
         {/* ── Page hero ─────────────────────────────────────────────────── */}
-        <section className="pt-14 pb-16 border-b border-(--line-soft)">
+        <section className="pt-14 pb-16">
           <div className={container}>
             <Breadcrumbs page="Contact" href="/contact" />
 
-            <div className="grid lg:grid-cols-[1fr_1fr] xl:grid-cols-[1fr_540px] gap-10 mb-16">
-              <h1 className="font-nyght text-6xl lg:text-7xl leading-[0.95] tracking-[-0.02em]">
-                402 South
-                <br />
-                Front{" "}
-                <em className="font-nyght-italic text-(--accent)">Street.</em>
-              </h1>
-              <p className="text-lg text-(--ink-soft) leading-relaxed self-end text-pretty">
-                The studio sits in a 1908 mercantile on the south end of Front
-                Street in Rochester, Wisconsin. There&apos;s a small painted M
-                on the door — you&apos;ll know it when you see it.
-              </p>
-            </div>
-
-            {/* Fact strip */}
-            <FactStrip
-              size="sm"
-              items={[
-                { k: "Where", v: "Rochester, WI" },
-                { k: "Hours", v: siteConfig.hours.display },
+            <PageIntro
+              title={
+                <>
+                  402 South
+                  <br />
+                  Front{" "}
+                  <em className="font-nyght-italic text-(--accent)">Street.</em>
+                </>
+              }
+              lead={
+                <>
+                  The studio sits in a 1908 mercantile on the south end of Front
+                  Street in Rochester, Wisconsin. There&apos;s a small painted M
+                  on the door — you&apos;ll know it when you see it.
+                </>
+              }
+              facts={[
                 {
-                  k: "Parking",
+                  k: "Text us",
                   v: (
-                    <span>
-                      Street, <em className="font-nyght-italic">free</em>
-                    </span>
+                    <a
+                      href={siteConfig.contact.smsHref}
+                      className="hover:text-(--accent-text) transition-colors"
+                    >
+                      {siteConfig.contact.phone}
+                    </a>
                   ),
                 },
                 {
-                  k: "Days",
+                  k: "Open",
                   v: (
-                    <span>
-                      <em className="font-nyght-italic">Tue – Sat</em>
-                    </span>
+                    <em className="font-nyght-italic text-(--accent-text)">
+                      {siteConfig.hours.note}
+                    </em>
                   ),
                 },
+                { k: "Visits", v: "By appointment" },
+                { k: "Parking", v: "Free, out front" },
               ]}
             />
           </div>
@@ -225,7 +226,7 @@ export default function ContactPage() {
                 </h2>
 
                 {/* Schedule rows */}
-                <div className="border-t border-(--line-soft)">
+                <div className="rule-fade border-t border-(--line-soft)">
                   {[
                     { day: "Monday", abbr: "Mon", open: false, tag: "Closed" },
                     {
@@ -306,7 +307,7 @@ export default function ContactPage() {
                   and at close. Phone gets picked up if we&apos;re free.
                 </p>
 
-                <div className="divide-y divide-(--line-soft) border-y border-(--line-soft)">
+                <div className="rule-fade border-t border-(--line-soft) *:border-b *:border-(--line-soft)">
                   {[
                     {
                       k: "Text",
@@ -362,18 +363,6 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* ── Marquee ───────────────────────────────────────────────────── */}
-        <MarqueeTicker
-          items={[
-            "402 s front street",
-            `rochester wi ${siteConfig.address.zip}`,
-            "by appointment",
-            "text preferred",
-            siteConfig.contact.phone,
-            siteConfig.contact.email,
-          ]}
-        />
-
         {/* ── FAQ ───────────────────────────────────────────────────────── */}
         <section className="py-16 bg-(--bg-soft)/60 border-t border-(--line-soft)">
           <div className={container}>
@@ -400,7 +389,7 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="border-t border-(--line-soft)">
+            <div className="rule-fade border-t border-(--line-soft)">
               {faqItems.map(({ num, q, a }) => (
                 <details key={num} className="faq-item group">
                   <summary className="flex items-center gap-5 py-6 cursor-pointer select-none">

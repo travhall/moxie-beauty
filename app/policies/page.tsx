@@ -94,7 +94,7 @@ export default function PoliciesPage() {
     <>
       <main>
         {/* ── Page hero ─────────────────────────────────────────────────── */}
-        <section className="pt-14 pb-16 border-b border-(--line-soft)">
+        <section className="pt-14 pb-16">
           <div className={container}>
             <Breadcrumbs page="Studio Policies" href="/policies" />
 
@@ -143,7 +143,7 @@ export default function PoliciesPage() {
               {policies.map(({ num, heading, body }) => (
                 <div
                   key={num}
-                  className="grid sm:grid-cols-[80px_1fr] gap-4 py-10 border-b border-(--line-soft)"
+                  className="grid sm:grid-cols-[80px_1fr] gap-4 py-10 rule-fade border-b border-(--line-soft)"
                 >
                   <span className="font-nyght-bold text-[11px] tracking-[0.3em] uppercase text-(--ink-mute) pt-1">
                     {num}
@@ -161,7 +161,7 @@ export default function PoliciesPage() {
         </section>
 
         {/* ── Closing note ──────────────────────────────────────────────── */}
-        <section className="py-16 bg-(--foreground) z-50 relative">
+        <section className="py-16 bg-(--foreground) dark:bg-(--rose-gold-50) z-50 relative">
           <div className={container}>
             <div className="max-w-2xl">
               <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--background) mb-4">

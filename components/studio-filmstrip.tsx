@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
+import FramedPhoto from "@/components/framed-photo";
 
 export interface FilmstripImage {
   src: string;
@@ -87,13 +88,14 @@ export default function StudioFilmstrip({
         role="region"
         aria-label={ariaLabel}
         tabIndex={0}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory pt-2 pb-10 pr-10 -mx-1 px-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+        className="flex gap-7 overflow-x-auto snap-x snap-mandatory scroll-px-3 pt-3 pb-10 -ml-3 pl-3 pr-10focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
         style={{ WebkitMaskImage: maskImage, maskImage }}
       >
-        {images.map(({ src, alt, width, height }) => (
-          <div
+        {images.map(({ src, alt, width, height }, i) => (
+          <FramedPhoto
             key={src}
-            className="relative shrink-0 h-80 sm:h-96 min-w-[16rem] sm:min-w-[20rem] max-w-104 sm:max-w-120 snap-start overflow-hidden rounded-2xl border border-(--line-soft) shadow-xl"
+            lean={i % 2 ? "right" : "left"}
+            className="shrink-0 h-80 sm:h-96 min-w-[16rem] sm:min-w-[20rem] max-w-104 sm:max-w-120 snap-start"
             style={{ aspectRatio: `${width} / ${height}` }}
           >
             <Image
@@ -103,7 +105,7 @@ export default function StudioFilmstrip({
               className="object-cover object-center"
               sizes="(max-width: 640px) 416px, 480px"
             />
-          </div>
+          </FramedPhoto>
         ))}
       </div>
     </div>
