@@ -77,12 +77,8 @@ export default function AboutPage() {
                 },
                 { k: "Specialty", v: "Lashes & Brows" },
                 {
-                  k: "Reviews",
-                  v: (
-                    <span>
-                      5<em className="font-nyght-italic text-(--accent-text)">★</em> on Google
-                    </span>
-                  ),
+                  k: "Based in",
+                  v: "Rochester, WI",
                 },
               ]}
             />

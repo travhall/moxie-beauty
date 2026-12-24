@@ -57,55 +57,29 @@ export default function About() {
               About the studio
             </p>
 
-            <h2 className="font-nyght text-4xl md:text-5xl leading-tight text-balance">
-              Meet{" "}
-              <em className="font-nyght-italic text-(--accent)">Jackie.</em>
+            <h2 className="font-nyght bg-linear-to-r from-(--foreground) to-(--accent) bg-clip-text text-transparent text-4xl md:text-5xl leading-tight text-balance pb-1">
+              Discover the Heart &amp; Soul of Moxie
             </h2>
 
             <p className="text-[17px] leading-relaxed text-(--ink-soft) mt-6 mb-4">
-              Jackie Schult started with lash extensions and couldn&apos;t stop
-              learning. She has trained in Eau Claire and Chicago, and founded
-              Moxie in 2021.
+              Moxie Beauty Studio is owned and operated by{" "}
+              <strong className="text-(--foreground) font-semibold">
+                Jackie Schult
+              </strong>
+              , who specializes in{" "}
+              <em className="italic font-bold text-(--accent-text)">
+                eyelash extensions, lash lift and tint, brow lamination, and
+                microblading
+              </em>
+              . Her love of the craft keeps her learning, and every service is
+              built around you, not a template.
             </p>
 
             <p className="text-[17px] leading-relaxed text-(--ink-soft)">
-              Here, how you feel matters as much as the result, from the scent
-              in the room to the pace of your appointment.
+              Every detail at Moxie is intentional, from the scent in the studio
+              to the way appointments are scheduled. Jackie isn&apos;t just
+              offering a service; she&apos;s creating an experience.
             </p>
-
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 mt-10 pt-7 rule-fade border-t border-(--line)">
-              <div>
-                <div className="font-nyght text-[30px] sm:text-[40px] leading-none whitespace-nowrap text-(--foreground)">
-                  Est.{" "}
-                  <span className="font-nyght-italic text-(--accent)">
-                    &#8217;21
-                  </span>
-                </div>
-                <div className="text-[11px] tracking-[0.2em] uppercase text-(--ink-mute) mt-2">
-                  Rochester, WI
-                </div>
-              </div>
-              <div>
-                <div className="font-nyght text-[30px] sm:text-[40px] leading-none whitespace-nowrap text-(--foreground)">
-                  1-on-1
-                </div>
-                <div className="text-[11px] tracking-[0.2em] uppercase text-(--ink-mute) mt-2">
-                  Every visit
-                </div>
-              </div>
-              <div>
-                <div className="font-nyght text-[30px] sm:text-[40px] leading-none text-(--foreground)">
-                  5
-                  <span className="font-nyght-italic text-[0.8em] text-(--accent)">
-                    ★
-                  </span>
-                </div>
-                <div className="text-[11px] tracking-[0.2em] uppercase text-(--ink-mute) mt-2">
-                  On Google
-                </div>
-              </div>
-            </div>
 
             <div className="mt-9">
               <Button variant="outline" href="/about" showArrow>
