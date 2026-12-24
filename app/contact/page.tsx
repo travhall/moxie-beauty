@@ -147,7 +147,7 @@ export default function ContactPage() {
         {/* ── Map ───────────────────────────────────────────────────────── */}
         <section className="py-8">
           <div className={container}>
-            <div className="h-80 lg:h-110 overflow-hidden rounded-2xl border border-(--line-soft)">
+            <div className="map-tint h-80 lg:h-110 overflow-hidden rounded-2xl border border-(--line-soft)">
               <iframe
                 src={mapEmbedSrc}
                 title={`Map showing ${siteConfig.name} at ${siteConfig.address.display}`}

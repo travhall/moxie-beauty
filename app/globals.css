@@ -725,6 +725,45 @@ details.faq-item[open] .faq-chev {
   }
 }
 
+/* ---------- Contact map tint ----------
+   The embed is cross-origin, so it can only be recoloured from outside: a
+   filter on the iframe plus blended layers that let clicks pass through. */
+.map-tint {
+  position: relative;
+  isolation: isolate;
+}
+.map-tint > iframe {
+  filter: grayscale(1) sepia(0.45) hue-rotate(-20deg) brightness(0.86)
+    contrast(1.5);
+}
+.map-tint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--rose-gold-200);
+  mix-blend-mode: multiply;
+  opacity: 0.18;
+}
+.dark .map-tint > iframe {
+  filter: grayscale(1) invert(1) brightness(1.6) contrast(1.05);
+}
+/* Dark: lift black to maroon first, then warm the pale lines. */
+.dark .map-tint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--ivory-rose-900);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+.dark .map-tint::after {
+  opacity: 0.3;
+}
+
 /* Home preview: three across, with long descriptions trimmed */
 @media (min-width: 1024px) {
   .service-grid.service-grid-three {
