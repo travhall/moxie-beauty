@@ -17,7 +17,7 @@ export default function PageIntro({ title, lead, facts }: PageIntroProps) {
   return (
     <div className="grid lg:grid-cols-[1.15fr_1fr] gap-11 xl:gap-20 items-end">
       <div>
-        <h1 className="font-nyght text-6xl xl:text-7xl leading-[0.95] tracking-[-0.02em]">
+        <h1 className="font-nyght text-[min(3.75rem,16vw)] xl:text-7xl leading-[0.95] tracking-[-0.02em]">
           {title}
         </h1>
         <p className="mt-6 lg:mt-7 max-w-[48ch] text-lg text-(--ink-soft) leading-relaxed text-balance">

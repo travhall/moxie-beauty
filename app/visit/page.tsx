@@ -117,6 +117,9 @@ const planNotes = [
   },
 ];
 
+const textLink =
+  "whitespace-nowrap text-(--foreground) hover:text-(--accent) transition-colors underline underline-offset-4";
+
 /* ── Page ──────────────────────────────────────────────────────────────── */
 
 export default function VisitPage() {
@@ -180,20 +183,21 @@ export default function VisitPage() {
                   for yourself.
                 </h2>
                 <p className="text-(--ink-soft) leading-relaxed mb-5">
-                  Booking is simple through Square. Choose your service, select
-                  a time that works for you, and you&apos;ll receive appointment
-                  confirmations and reminders leading up to your visit.
+                  Pick your service and time through Square, and you&apos;ll get
+                  a confirmation and reminders.
                 </p>
                 <p className="text-(--ink-soft) leading-relaxed">
-                  New to Moxie? If you&apos;re unsure which service is right for
-                  you, feel free to reach out — I&apos;m always happy to help
-                  guide you toward the best option for your goals.
+                  New here or not sure what to choose?{" "}
+                  <a href={siteConfig.contact.smsHref} className={textLink}>
+                    Reach out
+                  </a>{" "}
+                  and we&apos;ll help.
                 </p>
               </div>
               <FramedPhoto lean="right" className="aspect-4/3">
                 <Image
                   src="/images/moxie-visit-flowers.jpg"
-                  alt="Preparing for your appointment"
+                  alt="White flowers hanging in the warmly lit studio"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -214,20 +218,17 @@ export default function VisitPage() {
                   </em>
                 </h2>
                 <p className="text-(--ink-soft) leading-relaxed mb-5">
-                  A clean face is always helpful, especially for lash and brow
-                  services, but there&apos;s no need to overthink it. Moxie was
-                  designed to be a welcoming space where you can relax, unwind,
-                  and enjoy a little time for yourself.
+                  A clean face helps, especially for lash and brow services, but
+                  don&apos;t overthink it.
                 </p>
                 <p className="text-(--ink-soft) leading-relaxed">
-                  There&apos;s a complimentary parking lot directly in front of
-                  the studio — easy from the moment you arrive.
+                  The details for your service are just below.
                 </p>
               </div>
               <FramedPhoto className="lg:order-1 aspect-4/3">
                 <Image
                   src="/images/moxie-visit-neon.jpg"
-                  alt="Interior of Moxie Beauty Studio, with a Vermeer print on the wall"
+                  alt="Pink neon sign reading “You’re like really pretty”"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center"
@@ -297,20 +298,16 @@ export default function VisitPage() {
                   </em>
                 </h2>
                 <p className="text-(--ink-soft) leading-relaxed mb-5">
-                  Your comfort is always the priority. Whether you enjoy
-                  conversation, prefer a quiet appointment, or want to listen to
-                  your own music or podcast — your experience can be tailored to
-                  what feels best for you.
+                  Chat, rest quietly or play your own music or podcast.
                 </p>
                 <p className="text-(--ink-soft) leading-relaxed">
-                  Relax, unwind, and enjoy a little time dedicated entirely to
-                  you.
+                  Your appointment runs however feels best to you.
                 </p>
               </div>
               <FramedPhoto lean="right" className="aspect-4/3">
                 <Image
                   src="/images/moxie-visit-vermeer.jpg"
-                  alt="During your appointment"
+                  alt="Framed Girl with a Pearl Earring print lettered “Don’t tell me what to do”"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center"
@@ -330,27 +327,26 @@ export default function VisitPage() {
                   </em>
                 </h2>
                 <p className="text-(--ink-soft) leading-relaxed mb-5">
-                  Beautiful results don&apos;t end when your appointment does.
-                  We&apos;ll make sure you know how to care for your lashes,
-                  brows, or permanent makeup — and we&apos;re always happy to
-                  answer questions along the way.
+                  We&apos;ll show you how to care for your lashes, brows or
+                  permanent makeup, and we&apos;re happy to answer questions
+                  after.
                 </p>
                 <p className="text-(--ink-soft) leading-relaxed">
-                  If you have concerns after your appointment, don&apos;t
-                  hesitate to{" "}
-                  <a
-                    href={siteConfig.contact.smsHref}
-                    className="text-(--foreground) hover:text-(--accent) transition-colors underline underline-offset-4"
-                  >
-                    reach out
+                  Read the{" "}
+                  <Link href="/aftercare" className={textLink}>
+                    aftercare guide
+                  </Link>
+                  . Concerned about something?{" "}
+                  <a href={siteConfig.contact.smsHref} className={textLink}>
+                    Text us
                   </a>
-                  — we&apos;re here to help.
+                  .
                 </p>
               </div>
               <FramedPhoto className="lg:order-1 aspect-4/3">
                 <Image
                   src="/images/moxie-visit-plot.jpg"
-                  alt="Aftercare instructions"
+                  alt="Framed print reading “Good for the plot” on patterned wallpaper"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center"
@@ -473,7 +469,7 @@ export default function VisitPage() {
                   <p className="font-nyght-bold text-[10px] tracking-[0.25em] uppercase text-(--background) mb-4">
                     {num} ·{" "}
                     {num === "01"
-                      ? "Finding us"
+                      ? "The door"
                       : num === "02"
                         ? "Parking"
                         : "What to bring"}
