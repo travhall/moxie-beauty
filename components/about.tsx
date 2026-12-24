@@ -57,34 +57,26 @@ export default function About() {
               About the studio
             </p>
 
-            <h2 className="font-nyght bg-linear-to-r from-(--foreground) to-(--accent) bg-clip-text text-transparent text-4xl md:text-5xl leading-tight text-balance pb-1">
-              Discover the Heart &amp; Soul of Moxie
+            <h2 className="font-nyght text-4xl md:text-5xl leading-tight text-balance">
+              Meet{" "}
+              <em className="font-nyght-italic text-(--accent)">Jackie.</em>
             </h2>
 
             <p className="text-[17px] leading-relaxed text-(--ink-soft) mt-6 mb-4">
-              Moxie Beauty Studio is owned and operated by{" "}
-              <strong className="text-(--foreground) font-semibold">
-                Jackie Schult
-              </strong>
-              . Jackie specializes in{" "}
-              <em className="italic font-bold text-(--accent-text)">
-                eyelash extensions, lash lift and tint, brow lamination, and
-                microblading
-              </em>
-              . Her dedication to craft drives her to keep learning — every
-              service is built around the client in the chair, not a template.
+              Jackie Schult started with lash extensions and couldn&apos;t stop
+              learning. She has trained in Eau Claire and Chicago, and founded
+              Moxie in 2021.
             </p>
 
-            <p className="leading-relaxed text-(--ink-soft)">
-              Every detail at Moxie is intentional — from the scents in the
-              studio to the way appointments are structured. Jackie isn&apos;t
-              just offering a service; she&apos;s creating an experience.
+            <p className="text-[17px] leading-relaxed text-(--ink-soft)">
+              Here, how you feel matters as much as the result, from the scent
+              in the room to the pace of your appointment.
             </p>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 mt-10 pt-7 rule-fade border-t border-(--line)">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 mt-10 pt-7 rule-fade border-t border-(--line)">
               <div>
-                <div className="font-nyght text-[40px] leading-none text-(--foreground)">
+                <div className="font-nyght text-[30px] sm:text-[40px] leading-none whitespace-nowrap text-(--foreground)">
                   Est.{" "}
                   <span className="font-nyght-italic text-(--accent)">
                     &#8217;21
@@ -95,16 +87,19 @@ export default function About() {
                 </div>
               </div>
               <div>
-                <div className="font-nyght text-[40px] leading-none text-(--foreground)">
-                  One
+                <div className="font-nyght text-[30px] sm:text-[40px] leading-none whitespace-nowrap text-(--foreground)">
+                  1-on-1
                 </div>
                 <div className="text-[11px] tracking-[0.2em] uppercase text-(--ink-mute) mt-2">
-                  On one, always
+                  Every visit
                 </div>
               </div>
               <div>
-                <div className="font-nyght text-[34px] leading-none text-(--foreground)">
-                  5<span className="font-nyght-italic text-(--accent)">★</span>
+                <div className="font-nyght text-[30px] sm:text-[40px] leading-none text-(--foreground)">
+                  5
+                  <span className="font-nyght-italic text-[0.8em] text-(--accent)">
+                    ★
+                  </span>
                 </div>
                 <div className="text-[11px] tracking-[0.2em] uppercase text-(--ink-mute) mt-2">
                   On Google

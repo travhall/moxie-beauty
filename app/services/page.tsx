@@ -78,6 +78,22 @@ function ServiceGrid({ cards }: { cards: ServiceCardData[] }) {
   );
 }
 
+/** The practical half of the "note on the way we work" band. */
+const WAY_WE_WORK = [
+  {
+    title: "Start with a conversation",
+    body: "Every service is shaped around a consultation before we begin.",
+  },
+  {
+    title: "Prices are starting points",
+    body: "Your final price reflects shape, density and time.",
+  },
+  {
+    title: "Coming in for a fill?",
+    body: "Book by how long it’s been since your last visit. Each fill lists its window.",
+  },
+];
+
 /* ── Page ──────────────────────────────────────────────────────────────── */
 
 export default async function ServicesPage() {
@@ -188,9 +204,9 @@ export default async function ServicesPage() {
               }
               lead={
                 <>
-                  Lash and brow services, each shaped around a consultation before we
-                  begin. Prices are starting points; your final price reflects shape,
-                  density and time.
+                  Lash and brow services, each shaped around you. Pick a service below
+                  to book it, or send us a note and we&apos;ll help you choose the
+                  right one.
                 </>
               }
               facts={[
@@ -235,11 +251,8 @@ export default async function ServicesPage() {
                   </h2>
                 </div>
                 <p className="text-(--ink-soft) lg:pt-14 lg:self-end leading-relaxed text-pretty">
-                  Whether you&apos;re looking for a fuller appearance, more
-                  definition, or simply a little extra polish, every brow
-                  service is thoughtfully customized to enhance your natural
-                  features and create a look that feels effortless, balanced,
-                  and uniquely you.
+                  Fuller, more defined or just tidied up. We work with your
+                  natural shape, so the result still looks like you.
                 </p>
               </div>
 
@@ -251,25 +264,42 @@ export default async function ServicesPage() {
         {/* ── Price ribbon — shown when at least one adjacent section exists ── */}
         {(browCards.length > 0 || lashCards.length > 0) && (
           <section
-            className="py-20 bg-(--foreground) dark:bg-(--rose-gold-50) z-50 relative"
+            className="py-20 bg-(--foreground) dark:bg-(--rose-gold-50) text-(--background) z-50 relative"
             aria-label="A note on the way we work"
           >
-            <div className={container}>
-              <p className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--background) mb-6">
-                A note on the way we work
-              </p>
-              <p className="font-nyght-italic text-[clamp(32px,5vw,64px)] text-(--background) leading-tight max-w-3xl text-balance">
-                <span className="text-(--rose-gold-300) dark:text-(--rose-gold-500)">
-                  Beautiful.
-                </span>{" "}
-                <span className="text-(--rose-gold-300) dark:text-(--rose-gold-500)">
-                  Intentional.
-                </span>{" "}
-                Never one-size-fits-all.
-              </p>
-              <p className="mt-8 text-[12px] tracking-[0.2em] uppercase text-(--background)">
-                Jackie · founder · est. 2021
-              </p>
+            <div
+              className={`${container} grid lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,600px)] gap-10 xl:gap-12 items-center`}
+            >
+              <div>
+                <p className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase mb-6">
+                  A note on the way we work
+                </p>
+                <h2 className="font-nyght-italic text-[clamp(32px,4.4vw,60px)] text-(--background) leading-tight">
+                  <span className="block text-(--rose-gold-300) dark:text-(--rose-gold-500)">
+                    Beautiful. Intentional.
+                  </span>
+                  Never one-size-fits-all.
+                </h2>
+                <p className="mt-8 text-[12px] tracking-[0.2em] uppercase">
+                  Jackie · founder · est. 2021
+                </p>
+              </div>
+
+              <ul className="divide-y divide-(--background)/20">
+                {WAY_WE_WORK.map(({ title, body }) => (
+                  <li
+                    key={title}
+                    className="grid gap-1.5 py-5 first:pt-0 last:pb-0 xl:grid-cols-[230px_1fr] xl:gap-6 xl:items-baseline"
+                  >
+                    <h3 className="font-nyght text-[22px] leading-tight text-(--background)">
+                      {title}
+                    </h3>
+                    <p className="text-[15px] leading-relaxed text-pretty text-(--background)/85">
+                      {body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         )}
@@ -278,7 +308,7 @@ export default async function ServicesPage() {
         {lashCards.length > 0 && (
           <section id="lash" className="py-20">
             <div className={container}>
-              <div className="grid lg:grid-cols-[minmax(0,420px)_minmax(0,540px)] gap-4 lg:gap-10 justify-between mb-10">
+              <div className="grid lg:grid-cols-[minmax(0,420px)_minmax(0,540px)] xl:grid-cols-[minmax(0,540px)_minmax(0,540px)] gap-4 lg:gap-10 justify-between mb-10">
                 <div>
                   <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--ink-mute) mb-4">
                     II · Lash
@@ -286,14 +316,13 @@ export default async function ServicesPage() {
                   <h2 className="font-nyght text-4xl md:text-5xl leading-tight text-balance">
                     Customized for your{" "}
                     <em className="font-nyght-italic text-(--accent)">eyes.</em>{" "}
+                    <br className="hidden xl:block" />
                     Designed for your life.
                   </h2>
                 </div>
                 <p className="text-(--ink-soft) lg:pt-14 lg:self-end leading-relaxed text-pretty">
-                  Beautiful lashes should feel effortless. Every lash set is
-                  thoughtfully customized to your eye shape, natural lashes,
-                  lifestyle, and beauty goals to create a look that feels
-                  comfortable, flattering, and uniquely you.
+                  Every set is matched to your eye shape, natural lashes and
+                  routine, so it feels as good as it looks.
                 </p>
               </div>
 
