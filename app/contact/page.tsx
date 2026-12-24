@@ -104,17 +104,17 @@ const faqItems = [
   {
     num: "01",
     q: "Do you take walk-ins?",
-    a: "Almost never — the studio is one chair, by appointment only, so we usually don't have an empty slot. If you find yourself in town and want to ask, text us; if there's a cancellation that day, we'll let you know.",
+    a: "Rarely. Moxie is by appointment only, so open slots are unusual. If you're in town, text us and we'll tell you if there's a cancellation.",
   },
   {
     num: "02",
     q: "What's your cancellation policy?",
-    a: "Cancellations are free up to 24 hours before your appointment. Inside 24 hours we charge 50% of the service; same-day no-shows are 100%. Life happens — text us; if it's a real one, we'll usually waive it.",
+    a: "We need 24 hours' notice to cancel or reschedule. With less, we charge 50% of the service to your card on file, and a no-show with no notice may be charged in full. Real emergency? Tell us as soon as you can; we may make one courtesy exception.",
   },
   {
     num: "03",
     q: "Do you take deposits?",
-    a: "Not currently — a credit card is required to hold your appointment, and any late cancellation or no-show fees are charged to the card on file. No charge if you cancel with at least 24 hours' notice.",
+    a: "No deposit. We keep a card on file to hold your appointment, charged only for a late cancellation or no-show.",
   },
   {
     num: "04",
@@ -124,12 +124,12 @@ const faqItems = [
   {
     num: "05",
     q: "Can I bring my child?",
-    a: "To keep the studio safe and relaxing for everyone, we ask that you make other arrangements for children while you're receiving services. The space is small and the work requires focus — we appreciate your understanding.",
+    a: "Please arrange care for children during your service. The space is small and the work takes focus.",
   },
   {
     num: "06",
     q: "What payment do you accept?",
-    a: "Cash and credit card. A card is required on file to hold your appointment — cancellation and no-show fees are charged there if applicable.",
+    a: "Cash or credit card.",
   },
 ];
 
@@ -157,9 +157,9 @@ export default function ContactPage() {
               }
               lead={
                 <>
-                  The studio sits in a 1908 mercantile on the south end of Front
-                  Street in Rochester, Wisconsin. Look for the small painted M on
-                  the door.
+                  We&apos;re in a 1908 mercantile on the south end of Front
+                  Street in Rochester. Look for the black door with the Moxie
+                  logo on the window.
                 </>
               }
               facts={[
@@ -302,9 +302,9 @@ export default function ContactPage() {
                   >
                     Text
                   </a>{" "}
-                  is best — we read messages between appointments and reply in
-                  clusters during the day. Email is checked twice: first thing
-                  and at close. Phone gets picked up if we&apos;re free.
+                  is best. We reply between appointments, so give us a little
+                  while. We check email at the start and end of each day. Calls
+                  get answered when our hands are free.
                 </p>
 
                 <div className="rule-fade border-t border-(--line-soft) *:border-b *:border-(--line-soft)">
@@ -344,9 +344,9 @@ export default function ContactPage() {
                           ? `${k}: ${v} (opens in new tab)`
                           : undefined
                       }
-                      className="group flex items-center justify-between py-4 no-underline hover:pl-2 transition-all duration-300"
+                      className="group flex items-center justify-between py-4 no-underline hover:pl-2 transition-all duration-300 max-[390px]:flex-wrap"
                     >
-                      <span className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) w-24 group-hover:text-(--accent) transition-colors duration-300">
+                      <span className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) w-24 group-hover:text-(--accent) transition-colors duration-300 max-[390px]:w-full max-[390px]:mb-1">
                         {k}
                       </span>
                       <span className="flex-1 font-nyght text-base md:text-lg text-(--foreground) group-hover:text-(--accent) transition-colors duration-300">
@@ -378,14 +378,14 @@ export default function ContactPage() {
                 </h2>
               </div>
               <p className="text-(--ink-soft) lg:pt-12 lg:self-end leading-relaxed">
-                A short list of what comes up most. If yours isn&apos;t here,{" "}
+                Don&apos;t see yours?{" "}
                 <a
                   href={siteConfig.contact.smsHref}
                   className="text-(--foreground) hover:text-(--accent) transition-colors underline underline-offset-4"
                 >
-                  send a text
-                </a>{" "}
-                — we&apos;d rather hear it than have you guess.
+                  Send a text
+                </a>
+                . We&apos;d rather answer than have you guess.
               </p>
             </div>
 
