@@ -57,7 +57,6 @@ moxie-beauty/
 │   ├── hero-section.tsx
 │   ├── icons/
 │   ├── logo.tsx
-│   ├── map.tsx              # Google Maps embed
 │   ├── mesh-gradient.tsx    # Hand-rolled WebGL ambient background (raw WebGL1, no shader library)
 │   ├── navigation.tsx       # Scroll-aware sticky nav, mobile drawer
 │   ├── service-card-client.tsx
@@ -121,7 +120,6 @@ webhook-driven behavior:
 | `SQUARE_WEBHOOK_SIGNATURE_KEY` | `app/api/square/webhook/route.ts` — required, fails closed if unset |
 | `NEXT_PUBLIC_SQUARE_APP_ID` | client-side Square SDK config |
 | `NEXT_PUBLIC_SQUARE_LOCATION_ID` | client-side Square SDK config |
-| `NEXT_PUBLIC_GOOGLE_MAPS_KEY` | optional — `components/map.tsx`, see `docs/google-maps-setup.md` |
 
 ## Design System
 

@@ -10,12 +10,12 @@ const csp = [
   // dev-only: in production it's served same-origin via the /_vercel/
   // insights/ rewrite, but in dev it loads directly from
   // va.vercel-scripts.com.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""} https://maps.googleapis.com`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://maps.gstatic.com https://maps.googleapis.com https://*.googleusercontent.com",
+  "img-src 'self' data:",
   "font-src 'self' data:",
-  `connect-src 'self' https://maps.googleapis.com${isDev ? " https://va.vercel-scripts.com" : ""}`,
-  "frame-src https://book.squareup.com",
+  `connect-src 'self'${isDev ? " https://va.vercel-scripts.com" : ""}`,
+  "frame-src https://book.squareup.com https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

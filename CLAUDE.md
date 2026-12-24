@@ -46,8 +46,8 @@ different, deprecated path and may not match — always use `pnpm lint`.
   (`app/api/square/webhook/route.ts`) fails closed (rejects all requests)
   if `SQUARE_WEBHOOK_SIGNATURE_KEY` is unset — this is intentional, not a
   bug to "fix" by relaxing it.
-- **Google Maps**: see `docs/google-maps-setup.md` — optional integration,
-  the contact page degrades gracefully to a styled placeholder without it.
+- **Google Maps**: the contact page uses Google's plain embed, with no API
+  key or billing account. See `docs/google-maps-setup.md`.
 
 ## Before starting a large change
 
