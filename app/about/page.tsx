@@ -58,7 +58,8 @@ export default function AboutPage() {
               lead={
                 <>
                   Moxie was built on the belief that beauty services should feel
-                  personal.
+                  personal, with every service shaped around the client in the chair,
+                  not a template.
                 </>
               }
               facts={[
@@ -67,7 +68,10 @@ export default function AboutPage() {
                   k: "Appointments",
                   v: (
                     <span>
-                      1:1, <em className="font-nyght-italic text-(--accent-text)">always</em>
+                      One-on-one,{" "}
+                      <em className="font-nyght-italic text-(--accent-text)">
+                        always
+                      </em>
                     </span>
                   ),
                 },

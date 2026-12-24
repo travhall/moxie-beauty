@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import JumpNav from "@/components/jump-nav";
+import JumpNav, { PinnedSection } from "@/components/jump-nav";
 import Appointments from "@/components/appointments";
 import Breadcrumbs from "@/components/breadcrumbs";
 import DiagArrow from "@/components/icons/DiagArrow";
@@ -167,105 +167,83 @@ const aftercareGroups = [
 
 export default function AftercarePage() {
   const container = containerClass;
+  const services = aftercareGroups.map(({ num, category }) => ({
+    id: `aftercare-${num.toLowerCase()}`,
+    label: category,
+  }));
 
   return (
     <>
       <main>
-        {/* ── Page hero ─────────────────────────────────────────────────── */}
-        <section className="pt-14 rule-fade border-b border-(--line-soft)">
+        {/* ── Intro and aftercare by service ────────────────────────────── */}
+        {/* Same layout as Policies */}
+        <section className="pt-14 pb-18 min-[721px]:pt-18 min-[721px]:pb-28">
           <div className={container}>
-            <Breadcrumbs page="Aftercare" href="/aftercare" />
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-18">
+              {/* Stays put on wide screens tall enough to hold it. */}
+              <div className="lg:self-start lg:tall:sticky lg:tall:top-[141px]">
+                <Breadcrumbs page="Aftercare" href="/aftercare" />
+                <h1 className="font-nyght text-6xl min-[1360px]:text-7xl leading-[0.95] tracking-[-0.02em] mb-5">
+                  The work
+                  <br />
+                  doesn&apos;t stop{" "}
+                  <em className="font-nyght-italic text-(--accent)">here.</em>
+                </h1>
+                <p className="text-lg text-(--ink-soft) leading-relaxed max-w-[42ch] mb-6 text-pretty">
+                  Care at home decides how long your results last, and how your
+                  next visit goes.
+                </p>
+                <JumpNav ariaLabel="Aftercare sections" items={services} />
+              </div>
 
-            <div className="grid lg:grid-cols-[1fr_1fr] xl:grid-cols-[1fr_540px] gap-10 mb-16">
-              <h1 className="font-nyght text-6xl lg:text-7xl leading-[0.95] tracking-[-0.02em]">
-                The work
-                <br />
-                doesn&apos;t stop{" "}
-                <em className="font-nyght-italic text-(--accent)">here.</em>
-              </h1>
-              <p className="text-lg text-(--ink-soft) leading-relaxed self-end text-pretty">
-                How you care for your lashes and brows at home has a direct
-                impact on how long your results last — and how your next
-                appointment goes. Find your service below.
-              </p>
+              {/* Top padding lines the first title up with the page title's
+                  second line. */}
+              <div className="lg:pt-28">
+                {aftercareGroups.map(({ intro, items }, index) => {
+                  const { id, label } = services[index];
+                  return (
+                    <section
+                      key={id}
+                      id={id}
+                      aria-labelledby={`${id}-heading`}
+                      className="scroll-mt-[94px] lg:scroll-mt-[111px] pb-24 last:pb-0"
+                      tabIndex={-1}
+                    >
+                      <PinnedSection
+                        id={`${id}-heading`}
+                        title={label}
+                        items={services}
+                        index={index}
+                      >
+                        <p className="mt-1 text-lg text-(--ink-soft) leading-relaxed max-w-[56ch] text-pretty">
+                          {intro}
+                        </p>
+                        <div className="mt-7 border-t border-(--line-soft)">
+                          {items.map(({ heading, body }) => (
+                            <div
+                              key={heading}
+                              className="py-7 border-b last:border-b-0 border-(--line-soft)"
+                            >
+                              <h3 className="font-nyght text-2xl text-(--foreground) mb-2 text-balance">
+                                {heading}
+                              </h3>
+                              <p className="text-(--ink-soft) leading-relaxed max-w-[64ch] text-pretty">
+                                {body}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </PinnedSection>
+                    </section>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Jump nav + sections share this wrapper so the sticky nav's
-            containing block ends exactly at the bottom of the last
-            section — position:sticky can't stick past its own parent's
-            edge, so the nav naturally scrolls away with it instead of
-            staying pinned over the Retail/Questions/Booking content below.
-
-            NOTE: this section's `md:top-24 lg:top-21` sticky offset is one of
-            two values components/jump-nav.tsx's TOP_ACTIVATION_OFFSET_PX
-            hand-approximates. If you change this offset, see the comment on
-            that constant. */}
-        <div className="relative">
-          {/* Jump links */}
-          <section className="bg-(--background)/90 backdrop-blur-md border-b border-(--line-soft) md:sticky md:top-24 lg:top-21 relative z-60">
-            <div className={container}>
-              <JumpNav
-                ariaLabel="Aftercare sections"
-                items={aftercareGroups.map(({ num, category }) => ({
-                  id: `aftercare-${num.toLowerCase()}`,
-                  marker: num,
-                  label: category,
-                }))}
-              />
-            </div>
-          </section>
-
-          {/* ── Aftercare sections ──────────────────────────────────────── */}
-          {aftercareGroups.map(({ num, category, intro, items }) => (
-            <section
-              key={num}
-              id={`aftercare-${num.toLowerCase()}`}
-              aria-labelledby={`aftercare-${num.toLowerCase()}-heading`}
-              className="py-44 rule-fade border-b border-(--line-soft)"
-              tabIndex={-1}
-            >
-              <div className={container}>
-                <div className="grid lg:grid-cols-[380px_540px] justify-between gap-16 mb-12">
-                  <div>
-                    <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--ink-mute) mb-4">
-                      {num} · {category}
-                    </p>
-                    <h2
-                      id={`aftercare-${num.toLowerCase()}-heading`}
-                      className="font-nyght text-4xl md:text-5xl leading-tight text-balance"
-                    >
-                      {category}
-                    </h2>
-                  </div>
-                  <p className="text-(--ink-soft) lg:pt-12 lg:self-end leading-relaxed">
-                    {intro}
-                  </p>
-                </div>
-
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-(--line-soft)/80 rounded-2xl overflow-hidden border border-b-8 border-(--line-soft)">
-                  {items.map(({ heading, body }) => (
-                    <div
-                      key={heading}
-                      className="bg-(--background)/40 p-7 lg:p-8"
-                    >
-                      <h3 className="font-nyght text-xl md:text-2xl text-(--foreground) mb-3 text-balance">
-                        {heading}
-                      </h3>
-                      <p className="text-sm text-(--ink-soft) leading-relaxed text-pretty">
-                        {body}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-          ))}
-        </div>
-
         {/* ── Retail note ───────────────────────────────────────────────── */}
-        <section className="py-16 bg-(--bg-soft) border-b border-(--line-soft)">
+        <section className="py-16 bg-(--rose-gold-50) dark:bg-(--bg-soft)">
           <div className={container}>
             <div className="grid lg:grid-cols-[380px_1fr] gap-16">
               <div>

@@ -188,10 +188,9 @@ export default async function ServicesPage() {
               }
               lead={
                 <>
-                  A focused list of lash and brow services — each one designed
-                  around the consultation we&apos;ll have before we begin. Prices
-                  are starting points; final pricing reflects your shape, density,
-                  and the time we spend together.
+                  Lash and brow services, each shaped around a consultation before we
+                  begin. Prices are starting points; your final price reflects shape,
+                  density and time.
                 </>
               }
               facts={[

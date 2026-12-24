@@ -84,6 +84,10 @@
   );
 }
 
+/* A window tall enough to hold Aftercare's pinned side column; 1366x768
+   laptops show about 650px of page. */
+@custom-variant tall (@media (min-height: 650px));
+
 @theme inline {
   --font-sans: var(--font-mulish, "Mulish", sans-serif);
   --font-nyght: var(--font-nyght-light, "Nyght Light", "serif");
@@ -514,16 +518,17 @@ details.faq-item[open] .faq-chev {
     linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
-/* Page hero: the leaf panel's bottom edge only, sweeping bottom right. No line
-   or sweep on top; the tint fades in so it leaves no edge under the header. */
+/* Page hero on the main navigation pages: the fill of the booking call-out at
+   half strength, so the page behind still shows, with the leaf panel's bottom
+   edge only, sweeping bottom right. The shadow carries the fill up behind the
+   header to the top of the page. */
 .info-band.hero-band {
   margin-block: 0 24px;
   padding-block: 56px 72px;
   border-radius: 0 0 72px 0;
-  background: linear-gradient(
-    transparent,
-    color-mix(in oklab, var(--foreground) 3%, transparent) 180px
-  );
+  --hero-fill: color-mix(in oklab, var(--bg-soft) 50%, transparent);
+  background: var(--hero-fill);
+  box-shadow: 0 -200px 0 var(--hero-fill);
 }
 @media (min-width: 721px) {
   .info-band.hero-band {
@@ -534,36 +539,6 @@ details.faq-item[open] .faq-chev {
 }
 .info-band.hero-band::after {
   padding: 0 0 1.5px;
-}
-/* For a hero that sits directly on a block of another colour: no gap, and
-   that colour (--below) fills in behind the sweep. */
-.info-band.hero-band-meets {
-  margin-bottom: 0;
-}
-.hero-band-meets::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 72px;
-  height: 72px;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 0 0,
-    transparent 71.5px,
-    var(--below) 72px
-  );
-}
-@media (min-width: 721px) {
-  .hero-band-meets::before {
-    width: 140px;
-    height: 140px;
-    background: radial-gradient(
-      circle at 0 0,
-      transparent 139.5px,
-      var(--below) 140px
-    );
-  }
 }
 .open-line {
   position: relative;
@@ -732,16 +707,16 @@ details.faq-item[open] .faq-chev {
   border-top-left-radius: calc(var(--inner) + var(--gap) + var(--line));
 }
 
-/* ---------- Service cards ---------- */
+/* ---------- Service cards (fills are see-through) ---------- */
 .service-grid {
-  --card: color-mix(in oklab, white 50%, var(--background));
+  --card: color-mix(in oklab, white 25%, transparent);
   --wash: var(--rose-gold-100);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .dark .service-grid {
-  --card: color-mix(in oklab, var(--foreground) 4%, var(--background));
+  --card: color-mix(in oklab, var(--foreground) 3%, transparent);
   --wash: var(--rose-gold-700);
 }
 @media (min-width: 640px) {
@@ -763,14 +738,17 @@ details.faq-item[open] .faq-chev {
   overflow: hidden;
 }
 
-/* Leaf shape: big corners top-left and bottom-right */
+/* Leaf shape: big corners top-left and bottom-right. On hover only the
+   bottom-right one, by the arrow, opens out; a tighter curve there grows the
+   card instead of closing in on the text. */
 .service-card {
   --corner: 36px;
+  --corner-end: var(--corner);
   position: relative;
   isolation: isolate;
   container-type: inline-size;
   display: flex;
-  border-radius: var(--corner) 10px;
+  border-radius: var(--corner) 10px var(--corner-end);
   text-align: left;
   cursor: pointer;
   background:
@@ -829,7 +807,7 @@ details.faq-item[open] .faq-chev {
   mask-composite: exclude;
 }
 .service-card:focus-visible {
-  --corner: 60px;
+  --corner-end: 22px;
 }
 .service-card:focus-visible::before {
   opacity: 1;
@@ -930,7 +908,7 @@ details.faq-item[open] .faq-chev {
 
 @media (hover: hover) {
   .service-card:hover {
-    --corner: 60px;
+    --corner-end: 22px;
   }
   .service-card:hover::before {
     opacity: 1;
@@ -970,7 +948,7 @@ details.faq-item[open] .faq-chev {
 
 /* The extra card that completes an odd-numbered row */
 .service-card-invite {
-  --card: color-mix(in oklab, var(--wash) 55%, var(--background));
+  --card: color-mix(in oklab, var(--wash) 40%, transparent);
 }
 .service-card-invite .service-card-body {
   grid-template-areas:

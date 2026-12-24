@@ -94,8 +94,7 @@ export default function PoliciesPage() {
     <>
       <main>
         {/* ── Intro and policies list ───────────────────────────────────── */}
-        {/* --below is the colour of the closing note, so the sweep meets it. */}
-        <section className="info-band hero-band hero-band-meets [--below:var(--foreground)] dark:[--below:var(--rose-gold-50)]">
+        <section className="pt-14 pb-18 min-[721px]:pt-18 min-[721px]:pb-28">
           <div className={container}>
             <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-18">
               {/* Stays put on wide screens while the list scrolls. The offset

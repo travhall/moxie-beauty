@@ -218,10 +218,9 @@ export default function Navigation() {
   return (
     <>
       {/* ── Sticky header ─────────────────────────────────────────────── */}
-      {/* NOTE: this header's `top-4` sticky offset (and its rendered height) is
-          one of two values components/jump-nav.tsx's TOP_ACTIVATION_OFFSET_PX
-          hand-approximates. If you resize or reposition this header, see the
-          comment on that constant. */}
+      {/* NOTE: pinned content sits just below this header (Aftercare's section
+          titles at `top-[94px] lg:top-[111px]`, the Policies and Aftercare side
+          columns at `top-[141px]`). Re-check those if you resize it. */}
       <header
         className={`sticky max-w-335 mx-2 xl:mx-auto p-4 rounded-full top-4 z-80 transition-[background-color,border-color,box-shadow] duration-150 ${
           scrolled
@@ -475,10 +474,13 @@ export default function Navigation() {
         </div>
       </div>
 
-      {/* Decorative fade under the header — must never take clicks */}
+      {/* Decorative fade under the header — must never take clicks. Only once
+          scrolled: at the top it would wash out the page header's fill. */}
       <div
         aria-hidden="true"
-        className="w-full h-32 bg-linear-to-b from-(--background) fixed top-0 z-40 pointer-events-none"
+        className={`w-full h-32 bg-linear-to-b from-(--background) fixed top-0 z-40 pointer-events-none transition-opacity duration-150 ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
       />
     </>
   );

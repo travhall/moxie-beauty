@@ -1,53 +1,44 @@
 import { describe, expect, it } from "vitest";
-import { pickActiveId, TOP_ACTIVATION_OFFSET_PX } from "./jump-nav";
+import { currentSectionId, fadeUnder } from "./jump-nav";
 
-describe("pickActiveId", () => {
-  it("returns the previous id when nothing is intersecting", () => {
-    const entries = [
-      { id: "a", isIntersecting: false, intersectionRatio: 0 },
-      { id: "b", isIntersecting: false, intersectionRatio: 0 },
-    ];
-    expect(pickActiveId(entries, "a")).toBe("a");
+describe("fadeUnder", () => {
+  it("leaves the text alone while none of it is under the title", () => {
+    expect(fadeUnder(0)).toBe("");
+    expect(fadeUnder(-40)).toBe("");
   });
 
-  it("returns null when nothing is intersecting and there was no previous id", () => {
-    const entries = [{ id: "a", isIntersecting: false, intersectionRatio: 0 }];
-    expect(pickActiveId(entries, null)).toBeNull();
+  it("eases the fade in over the first pixels", () => {
+    expect(fadeUnder(6)).toBe("linear-gradient(transparent 6px, #000 12px)");
   });
 
-  it("returns the single intersecting entry's id", () => {
-    const entries = [
-      { id: "a", isIntersecting: false, intersectionRatio: 0 },
-      { id: "b", isIntersecting: true, intersectionRatio: 0.6 },
-    ];
-    expect(pickActiveId(entries, null)).toBe("b");
-  });
-
-  it("returns the most-visible entry when multiple are intersecting", () => {
-    const entries = [
-      { id: "a", isIntersecting: true, intersectionRatio: 0.3 },
-      { id: "b", isIntersecting: true, intersectionRatio: 0.9 },
-      { id: "c", isIntersecting: true, intersectionRatio: 0.5 },
-    ];
-    expect(pickActiveId(entries, null)).toBe("b");
-  });
-
-  it("keeps the first entry on an exact ratio tie", () => {
-    const entries = [
-      { id: "a", isIntersecting: true, intersectionRatio: 0.5 },
-      { id: "b", isIntersecting: true, intersectionRatio: 0.5 },
-    ];
-    expect(pickActiveId(entries, null)).toBe("a");
+  it("hides what is under the title and fades 20px below it", () => {
+    expect(fadeUnder(300)).toBe(
+      "linear-gradient(transparent 300px, #000 320px)",
+    );
   });
 });
 
-describe("TOP_ACTIVATION_OFFSET_PX", () => {
-  it("stays in sync with the hardcoded header offsets it approximates", () => {
-    // This constant is hand-tuned against two other hardcoded layout
-    // values (see the comment on the constant's declaration in
-    // jump-nav.tsx). This test doesn't verify the visual result — it
-    // exists so changing this number requires touching this test,
-    // which points back to the comment and the two files to re-check.
-    expect(TOP_ACTIVATION_OFFSET_PX).toBe(160);
+const at = (...tops: number[]) =>
+  tops.map((top, i) => ({ id: "abc"[i], top }));
+
+describe("currentSectionId", () => {
+  it("returns the first section before any has reached the line", () => {
+    expect(currentSectionId(at(250, 900, 1600), 200)).toBe("a");
+  });
+
+  it("returns the last section whose top has reached the line", () => {
+    expect(currentSectionId(at(-500, 120, 800), 200)).toBe("b");
+  });
+
+  it("counts a section sitting exactly on the line", () => {
+    expect(currentSectionId(at(-500, 200, 900), 200)).toBe("b");
+  });
+
+  it("keeps the last section once all have passed", () => {
+    expect(currentSectionId(at(-2000, -1300, -600), 200)).toBe("c");
+  });
+
+  it("returns null when there are no sections", () => {
+    expect(currentSectionId([], 200)).toBeNull();
   });
 });

@@ -20,7 +20,7 @@ export default function PageIntro({ title, lead, facts }: PageIntroProps) {
         <h1 className="font-nyght text-6xl xl:text-7xl leading-[0.95] tracking-[-0.02em]">
           {title}
         </h1>
-        <p className="mt-6 lg:mt-7 max-w-[48ch] text-lg text-(--ink-soft) leading-relaxed text-pretty">
+        <p className="mt-6 lg:mt-7 max-w-[48ch] text-lg text-(--ink-soft) leading-relaxed text-balance">
           {lead}
         </p>
       </div>

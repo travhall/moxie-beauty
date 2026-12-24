@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import SparkleIcon from "@/components/icons/SparkleIcon";
 
 // SSR-safe "has this mounted on the client yet" flag — needed because the
 // back-to-top button is rendered via a portal into document.body, which
@@ -19,122 +20,120 @@ function useMounted() {
 export interface JumpNavItem {
   /** Id of the target section this link jumps to (no leading "#"). */
   id: string;
-  /** Large decorative marker rendered behind the label (e.g. a numeral). */
-  marker: string;
   /** Visible link text. */
   label: string;
 }
 
-export interface JumpNavProps {
-  items: JumpNavItem[];
-  /** Accessible name for the <nav> landmark. */
-  ariaLabel: string;
+/**
+ * The section being read: the last one whose top has reached `line` (pixels
+ * from the top of the viewport), or the first before any has.
+ */
+export function currentSectionId(
+  sections: { id: string; top: number }[],
+  line: number,
+): string | null {
+  let current = sections[0]?.id ?? null;
+  for (const { id, top } of sections) {
+    if (top <= line) current = id;
+  }
+  return current;
 }
 
-interface ObservedEntry {
-  id: string;
-  isIntersecting: boolean;
-  intersectionRatio: number;
-}
+// How much text below a pinned title is faded rather than cut off.
+const FADE_PX = 20;
 
 /**
- * Picks the active section id from a batch of IntersectionObserver entries.
- * The most-visible intersecting entry wins; if nothing is intersecting in
- * this batch, the previous active id is kept (avoids flickering to `null`
- * during the brief gap between one section leaving and the next entering).
+ * CSS mask for text scrolling under a pinned title, of which the top `hidden`
+ * pixels are under it. Fading the text itself means the title needs no backing,
+ * so the page's moving background shows through unbroken.
  */
-export function pickActiveId(
-  entries: ObservedEntry[],
-  previousId: string | null,
-): string | null {
-  const visible = entries.filter((e) => e.isIntersecting);
-  if (visible.length === 0) return previousId;
-  return visible.reduce((best, e) =>
-    e.intersectionRatio > best.intersectionRatio ? e : best,
-  ).id;
+export function fadeUnder(hidden: number): string {
+  if (hidden <= 0) return "";
+  const solid = hidden + Math.min(hidden, FADE_PX);
+  return `linear-gradient(transparent ${hidden}px, #000 ${solid}px)`;
 }
 
 const BACK_TO_TOP_THRESHOLD_PX = 600;
-// Matches the IntersectionObserver's rootMargin top inset below — the band
-// where a section is considered "current" starts 160px down from the
-// viewport top (clearing the sticky header + this nav).
-//
-// This number is NOT derived from anything — it's a hand-tuned estimate of
-// two other hardcoded layout values that live elsewhere. If either changes,
-// re-tune this constant and re-run the manual check below:
-//   - components/navigation.tsx: the global <header>'s `top-4` sticky offset
-//   - app/aftercare/page.tsx: the jump-nav wrapper's `md:top-24 lg:top-21`
-//     sticky offset (this page is currently the only consumer of JumpNav)
-// Manual check: scroll to just above the first jump target's activation
-// point and confirm the active link switches within ~1 section-height of
-// where the section visually starts clearing the sticky header stack.
-export const TOP_ACTIVATION_OFFSET_PX = 160;
+// How far down the screen a section's top must come to count as current.
+const currentLine = () => Math.min(window.innerHeight * 0.4, 360);
 
-export default function JumpNav({ items, ariaLabel }: JumpNavProps) {
+/** Runs `update` now and again on every scroll or resize. */
+function onScrollAndResize(update: () => void) {
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  return () => {
+    window.removeEventListener("scroll", update);
+    window.removeEventListener("resize", update);
+  };
+}
+
+function ServiceList({
+  items,
+  currentId,
+  onSelect,
+  className,
+}: {
+  items: JumpNavItem[];
+  currentId: string | null;
+  onSelect?: () => void;
+  className: string;
+}) {
+  return (
+    <ul className={`list-none ${className}`}>
+      {items.map(({ id, label }) => {
+        const isCurrent = currentId === id;
+        return (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              onClick={onSelect}
+              aria-current={isCurrent ? "location" : undefined}
+              className={`flex min-h-11 items-center gap-2 lg:gap-3.5 py-1.5 font-nyght text-lg lg:text-2xl leading-tight transition-colors hover:text-(--foreground) ${
+                isCurrent ? "text-(--foreground)" : "text-(--ink-mute)"
+              }`}
+            >
+              <SparkleIcon
+                className={`shrink-0 text-(--accent) transition-opacity lg:size-3.5 ${
+                  isCurrent ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** The list of sections, with a star on the one being read. */
+export default function JumpNav({
+  items,
+  ariaLabel,
+}: {
+  items: JumpNavItem[];
+  /** Accessible name for the <nav> landmark. */
+  ariaLabel: string;
+}) {
   const mounted = useMounted();
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [currentId, setCurrentId] = useState<string | null>(
+    items[0]?.id ?? null,
+  );
   const [showBackToTop, setShowBackToTop] = useState(false);
 
-  useEffect(() => {
-    const sections = items
-      .map(({ id }) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (observerEntries) => {
-        setActiveId((previous) =>
-          pickActiveId(
-            observerEntries.map((entry) => ({
-              id: entry.target.id,
-              isIntersecting: entry.isIntersecting,
-              intersectionRatio: entry.intersectionRatio,
-            })),
-            previous,
-          ),
-        );
-      },
-      // Treats a section as "current" once it's in the band just below the
-      // sticky global header + this sticky jump nav (~160px combined), and
-      // stops counting it once it's scrolled past the upper 40% of the
-      // viewport — keeps exactly one section active at a time instead of
-      // flickering between two when they're both partially visible.
-      {
-        rootMargin: `-${TOP_ACTIVATION_OFFSET_PX}px 0px -60% 0px`,
-        threshold: [0, 0.25, 0.5, 0.75, 1],
-      },
-    );
-
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [items]);
-
-  useEffect(() => {
-    const firstId = items[0]?.id;
-    const firstSection = firstId ? document.getElementById(firstId) : null;
-
-    const onScroll = () => {
-      setShowBackToTop(window.scrollY > BACK_TO_TOP_THRESHOLD_PX);
-      // IntersectionObserver only fires when a section's intersection
-      // state changes, and pickActiveId deliberately keeps the previous
-      // active id when nothing is currently intersecting (to avoid
-      // flickering between sections). That means once you scroll back up
-      // past the first section entirely, there's nothing left to hand
-      // activation off to, and it stays "stuck" on the first section
-      // forever. This clears it explicitly once we're above the band
-      // where the first section would start counting as active.
-      if (
-        firstSection &&
-        firstSection.getBoundingClientRect().top > TOP_ACTIVATION_OFFSET_PX
-      ) {
-        setActiveId(null);
-      }
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [items]);
+  useEffect(
+    () =>
+      onScrollAndResize(() => {
+        setShowBackToTop(window.scrollY > BACK_TO_TOP_THRESHOLD_PX);
+        const sections = items.flatMap(({ id }) => {
+          const el = document.getElementById(id);
+          return el ? [{ id, top: el.getBoundingClientRect().top }] : [];
+        });
+        setCurrentId(currentSectionId(sections, currentLine()));
+      }),
+    [items],
+  );
 
   const scrollToTop = () => {
     const reducedMotion = window.matchMedia(
@@ -146,43 +145,11 @@ export default function JumpNav({ items, ariaLabel }: JumpNavProps) {
   return (
     <>
       <nav aria-label={ariaLabel}>
-        <ul className="flex flex-col md:flex-row md:flex-wrap py-2 list-none [&>li:first-child>a]:md:pl-0">
-          {items.map(({ id, marker, label }) => {
-            const isActive = activeId === id;
-            const isDimmed = activeId !== null && !isActive;
-            return (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  aria-current={isActive ? "location" : undefined}
-                  className={`group relative flex items-center overflow-hidden py-4 px-6 text-(--foreground) hover:text-(--accent) transition-[color,opacity] duration-300 hover:opacity-100 ${
-                    isDimmed ? "opacity-70" : "opacity-100"
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`font-nyght-italic absolute top-1/2 -translate-y-[52%] text-[48px] leading-none z-0 transition-all ${
-                      isActive
-                        ? "text-(--accent-soft)/60"
-                        : "text-(--rose-gold-100) dark:text-(--rose-gold-800) group-hover:text-(--accent-soft)/60"
-                    }`}
-                  >
-                    {marker}
-                  </span>
-                  <span
-                    className={`relative z-10 font-sans font-semibold text-xs tracking-[0.14em] uppercase transition-colors ${
-                      isActive
-                        ? "text-(--foreground)"
-                        : "text-(--ink-mute) group-hover:text-(--foreground)"
-                    }`}
-                  >
-                    {label}
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <ServiceList
+          items={items}
+          currentId={currentId}
+          className="grid grid-cols-2 gap-x-3 lg:flex lg:flex-col"
+        />
       </nav>
       {mounted &&
         createPortal(
@@ -217,6 +184,117 @@ export default function JumpNav({ items, ariaLabel }: JumpNavProps) {
           </button>,
           document.body,
         )}
+    </>
+  );
+}
+
+/**
+ * A section's title and text, with the title pinned under the site header while
+ * the text is read. Where the side list isn't on screen (narrow or short
+ * windows) the title also holds a menu for jumping to another section.
+ */
+export function PinnedSection({
+  id,
+  title,
+  items,
+  index,
+  children,
+}: {
+  /** Id for the <h2>, so the section can be labelled by it. */
+  id: string;
+  title: string;
+  items: JumpNavItem[];
+  /** Position of this section in `items`. */
+  index: number;
+  children: React.ReactNode;
+}) {
+  const barRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const menuId = `${id}-menu`;
+
+  useEffect(
+    () =>
+      onScrollAndResize(() => {
+        const bar = barRef.current;
+        const body = bodyRef.current;
+        if (!bar || !body) return;
+        body.style.maskImage = fadeUnder(
+          bar.getBoundingClientRect().bottom - body.getBoundingClientRect().top,
+        );
+      }),
+    [],
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+
+  return (
+    <>
+      <div
+        ref={barRef}
+        className="sticky top-[94px] lg:top-[111px] z-60 flex items-center justify-between gap-4 py-4"
+      >
+        <h2 id={id} className="font-nyght text-3xl lg:text-4xl leading-tight">
+          {title}
+        </h2>
+        <div ref={menuRef} className="lg:tall:hidden">
+          <button
+            ref={buttonRef}
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls={menuId}
+            aria-label={`${index + 1} of ${items.length}, jump to another service`}
+            className="flex min-h-11 items-center gap-2 whitespace-nowrap text-[11px] tracking-[0.15em] uppercase text-(--ink-mute)"
+          >
+            {index + 1} of {items.length}
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 10 10"
+              fill="none"
+              aria-hidden="true"
+              className={open ? "rotate-180" : undefined}
+            >
+              <path
+                d="M2 3.5 5 6.5 8 3.5"
+                stroke="currentColor"
+                strokeWidth="1.4"
+              />
+            </svg>
+          </button>
+          <div id={menuId} hidden={!open}>
+            <ServiceList
+              items={items}
+              currentId={items[index]?.id ?? null}
+              onSelect={() => setOpen(false)}
+              className="absolute inset-x-0 top-full rounded-xl border border-(--line-soft) bg-(--background) px-4 py-2 shadow-lg"
+            />
+          </div>
+        </div>
+      </div>
+      {/* Printing must show everything, whatever the scroll position. */}
+      <div ref={bodyRef} className="print:![mask-image:none]">
+        {children}
+      </div>
     </>
   );
 }

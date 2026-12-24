@@ -49,7 +49,7 @@ export default async function Services() {
       id="Services"
       tabIndex={-1}
       aria-label="Services section"
-      className="py-32 lg:py-40"
+      className="pt-20 pb-32 lg:pb-40"
     >
       <div className="max-w-335 mx-auto px-10 max-[720px]:px-5.5">
         {/* ── Section header ───────────────────────────────────────────── */}
@@ -65,8 +65,9 @@ export default async function Services() {
             <h2 className="font-nyght text-5xl lg:text-6xl leading-none tracking-tight text-balance">
               What we{" "}
               <span className="font-nyght-italic text-(--accent)">do</span>
-              ,
-              <br className="hidden lg:block" /> beautifully &amp;
+              ,{" "}
+              <br className="hidden lg:block" />
+              beautifully &amp;
               intentionally.
             </h2>
           </div>

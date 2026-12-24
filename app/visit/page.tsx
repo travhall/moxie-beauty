@@ -101,13 +101,13 @@ const planNotes = [
     label: "Cancelling",
     lead: "Need to",
     accent: "cancel?",
-    body: "Give at least 24 hours’ notice. Later cancellations are charged 50% of the service fee.",
+    body: "Give at least 24 hours’ notice. Later cancellations are charged 50% of the service fee, and a no-show may be charged 100%.",
   },
   {
     label: "Arrival",
     lead: "Running",
     accent: "late?",
-    body: "Your service may be shortened. At 15 minutes or more, you may be asked to reschedule.",
+    body: "Your service may be shortened, and the full fee still applies. At 15 minutes or more, you may be asked to reschedule and charged a cancellation fee.",
   },
   {
     label: "Payment",
@@ -141,9 +141,9 @@ export default function VisitPage() {
               }
               lead={
                 <>
-                  Every appointment is thoughtfully tailored to the service
-                  you&apos;re receiving and the experience you prefer. Here&apos;s
-                  what you can expect from booking to checkout.
+                  Every appointment is tailored to the service you&apos;re receiving
+                  and the experience you prefer. Here&apos;s what you can expect, from
+                  booking to checkout.
                 </>
               }
               facts={[
@@ -167,7 +167,7 @@ export default function VisitPage() {
         <section className="pt-20 pb-6">
           <div className={container}>
             {/* Step 01 — Book */}
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14 rule-fade border-b border-(--line-soft)">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14">
               <div>
                 <p className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) mb-5">
                   01 · Book
@@ -285,7 +285,7 @@ export default function VisitPage() {
         <section className="py-6">
           <div className={container}>
             {/* Step 03 — During */}
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14 rule-fade border-b border-(--line-soft)">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-14">
               <div>
                 <p className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) mb-5">
                   03 · During

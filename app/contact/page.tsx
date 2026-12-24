@@ -142,7 +142,7 @@ export default function ContactPage() {
     <>
       <main className="rule-lead">
         {/* ── Page hero ─────────────────────────────────────────────────── */}
-        <section className="pt-14 pb-16">
+        <section className="info-band hero-band">
           <div className={container}>
             <Breadcrumbs page="Contact" href="/contact" />
 
@@ -158,8 +158,8 @@ export default function ContactPage() {
               lead={
                 <>
                   The studio sits in a 1908 mercantile on the south end of Front
-                  Street in Rochester, Wisconsin. There&apos;s a small painted M
-                  on the door — you&apos;ll know it when you see it.
+                  Street in Rochester, Wisconsin. Look for the small painted M on
+                  the door.
                 </>
               }
               facts={[

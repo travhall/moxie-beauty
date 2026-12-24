@@ -36,14 +36,11 @@ export default function HeroSection() {
               Beautiful and intentional — a space to relax, feel genuinely cared
               for, and leave feeling completely you.
             </p>
-            <p className="hidden lg:block text-pretty leading-relaxed max-w-[70ch] mb-10">
-              Beautiful and intentional. Moxie was created to be more than a
-              beauty studio — it&apos;s a space where you can relax, feel
-              genuinely cared for, and leave feeling like yourself. Every
-              service is customized, because beauty should never be
-              one-size-fits-all. Whether you&apos;re here for lashes, brows,
-              permanent makeup, or fine line tattooing, the goal is simple: to
-              help you feel effortlessly beautiful and completely you.
+            <p className="hidden lg:block text-balance leading-relaxed max-w-[70ch] mb-10">
+              Beautiful and intentional. Moxie is more than a beauty studio: a
+              space to relax, feel genuinely cared for and leave feeling like
+              yourself. Lashes, brows, permanent makeup and fine line tattooing,
+              never one-size-fits-all.
             </p>
 
             {/* CTA row */}

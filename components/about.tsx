@@ -96,10 +96,10 @@ export default function About() {
               </div>
               <div>
                 <div className="font-nyght text-[40px] leading-none text-(--foreground)">
-                  1<span className="font-nyght-italic text-(--accent)">:</span>1
+                  One
                 </div>
                 <div className="text-[11px] tracking-[0.2em] uppercase text-(--ink-mute) mt-2">
-                  Always
+                  On one, always
                 </div>
               </div>
               <div>
