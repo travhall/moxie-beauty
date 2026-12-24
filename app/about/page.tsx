@@ -92,13 +92,10 @@ export default function AboutPage() {
         {/* ── Founder ───────────────────────────────────────────────────── */}
         <section className="py-20">
           <div className={container}>
-            <div className="grid md:grid-cols-[340px_1fr] gap-8 md:gap-x-12 md:gap-y-12 lg:gap-x-16 lg:gap-y-8">
+            <div className="grid md:grid-cols-[260px_1fr] lg:grid-cols-[340px_minmax(0,42rem)] lg:justify-center gap-8 md:gap-x-12 md:gap-y-12 lg:gap-x-16 xl:gap-x-24 lg:gap-y-8">
               {/* Portrait — spans both text rows on desktop */}
-              <div className="lg:row-span-2 lg:ml-8 lg:mt-16">
-                <FramedPhoto
-                  className="w-full max-w-85"
-                  style={{ height: "400px" }}
-                >
+              <figure className="w-full max-w-85 lg:row-span-2 lg:self-center">
+                <FramedPhoto className="w-full max-w-85 h-100 md:h-85 lg:h-100">
                   <Image
                     src="/images/jackie-profile.jpg"
                     alt="Jackie Schult, founder of Moxie Beauty Studio"
@@ -109,46 +106,7 @@ export default function AboutPage() {
                     priority
                   />
                 </FramedPhoto>
-              </div>
-
-              {/* Eyebrow + Heading — beside image on tablet+, above body on desktop */}
-              <div className="md:self-center lg:self-auto lg:pt-8">
-                <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--ink-mute) mb-6">
-                  The founder
-                </p>
-                <h2 className="font-nyght text-4xl md:text-5xl leading-tight text-balance">
-                  Built from a love of beauty — and a need to do it{" "}
-                  <em className="font-nyght-italic text-(--accent)">right.</em>
-                </h2>
-              </div>
-
-              {/* Body + Signature — full width on tablet, right column on desktop */}
-              <div className="md:col-span-2 lg:col-span-1 lg:col-start-2 max-w-[72ch]">
-                <p className="text-xl text-(--ink-soft) mb-5 leading-relaxed">
-                  Jackie has always had a passion for helping women feel
-                  confident and like the best version of themselves. Learning
-                  lash extensions felt like a natural first step — and once she
-                  started, she couldn&apos;t stop.
-                </p>
-                <p className="text-(--ink-soft) mb-5 leading-relaxed">
-                  She trained at The Beauty Room in Eau Claire, with additional
-                  specialty brow training in Chicago. As Moxie grew, so did
-                  Jackie&apos;s vision. What began as a passion for beauty
-                  evolved into a thoughtfully curated experience where every
-                  detail — from the services provided to the atmosphere of the
-                  studio — is designed with intention, comfort, and confidence
-                  in mind.
-                </p>
-                <p className="text-(--ink-soft) leading-relaxed">
-                  Outside the studio, Jackie is a wife and mom to three kids who
-                  she&apos;d describe as pretty rad. She loves small-town life
-                  in Rochester, making memories with the people she loves — and
-                  is rarely without an ice-cold Diet Coke.
-                </p>
-
-                {/* cSpell:ignore wasn couldn */}
-
-                <div className="mt-10 pt-8 rule-fade border-t border-(--line-soft)">
+                <figcaption className="mt-6">
                   <p className="font-nyght text-3xl text-(--foreground)">
                     Jackie
                     <em className="font-nyght-italic text-(--accent)">.</em>
@@ -156,65 +114,78 @@ export default function AboutPage() {
                   <p className="text-[11px] tracking-[0.2em] uppercase text-(--ink-mute) mt-1">
                     Founder &amp; lead artist
                   </p>
-                </div>
+                </figcaption>
+              </figure>
+
+              {/* Eyebrow + Heading — beside image on tablet+, above body on desktop */}
+              <div className="md:self-center lg:self-end">
+                <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--ink-mute) mb-6">
+                  The founder
+                </p>
+                <h2 className="font-nyght text-4xl xl:text-5xl leading-tight text-balance">
+                  Built from a love of beauty&nbsp;— and a need to do it{" "}
+                  <em className="font-nyght-italic text-(--accent)">right.</em>
+                </h2>
+              </div>
+
+              {/* Body — full width on tablet, right column on desktop */}
+              <div className="md:col-span-2 lg:col-span-1 lg:col-start-2 lg:self-start max-w-2xl">
+                <p className="font-nyght text-2xl text-(--foreground) mb-5 leading-snug">
+                  Jackie has always loved helping women feel confident.
+                </p>
+                <p className="text-lg text-(--ink-soft) leading-relaxed">
+                  Lash extensions were her first step, and once she started, she
+                  couldn&apos;t stop. She trained at The Beauty Room in Eau
+                  Claire, added specialty brow training in Chicago, and built
+                  Moxie into a studio where the atmosphere gets as much thought
+                  as the services. Off the clock, she&apos;s a wife and mom to
+                  three pretty rad kids. She loves small-town Rochester and is
+                  rarely without an ice-cold Diet Coke.
+                </p>
               </div>
             </div>
           </div>
         </section>
 
         {/* ── Pull quote ────────────────────────────────────────────────── */}
-        <section className="py-12">
+        <section
+          className="py-20 bg-(--foreground) dark:bg-(--rose-gold-50) text-(--background) text-center z-50 relative"
+          aria-label="Jackie on the Moxie philosophy"
+        >
           <div className={container}>
-            <div className="relative bg-(--bg-soft) border border-b-8 border-(--line-soft) rounded-3xl px-10 py-14 lg:px-20 lg:py-20 overflow-hidden">
-              <span
-                className="absolute -top-6 left-8 font-nyght text-[160px] leading-none text-(--accent) opacity-15 select-none"
-                aria-hidden="true"
-              >
-                &ldquo;
-              </span>
-              <blockquote className="relative font-nyght-italic text-3xl lg:text-4xl text-(--foreground) leading-snug max-w-2xl text-balance">
-                While beautiful results matter, what matters most is how clients
-                feel while they&apos;re{" "}
-                <em className="text-(--accent)">here.</em>
-              </blockquote>
-              <div className="flex items-center gap-3 mt-8">
-                <span
-                  className="inline-block w-1.25 h-1.25 rounded-full bg-(--accent)"
-                  aria-hidden="true"
-                />
-                <span className="text-[11px] tracking-[0.25em] uppercase text-(--ink-mute)">
-                  Jackie · the Moxie philosophy
-                </span>
-              </div>
-            </div>
+            <blockquote className="font-nyght-italic text-[clamp(28px,3.2vw,44px)] text-(--background) leading-snug max-w-[21em] mx-auto text-balance">
+              While beautiful results matter, what matters most is how clients
+              feel while they&apos;re{" "}
+              <em className="text-(--rose-gold-300) dark:text-(--rose-gold-500)">
+                here.
+              </em>
+            </blockquote>
+            <p className="mt-7 text-[11px] tracking-[0.25em] uppercase">
+              Jackie · the Moxie philosophy
+            </p>
           </div>
         </section>
 
         {/* ── Principles ────────────────────────────────────────────────── */}
         <section className="py-20">
           <div className={container}>
-            <div className="grid lg:grid-cols-[1fr_540px] gap-16 mb-14">
-              <div>
-                <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--ink-mute) mb-4">
-                  Principles
-                </p>
-                <h2 className="font-nyght text-4xl md:text-5xl leading-tight text-balance">
-                  Four{" "}
-                  <em className="font-nyght-italic text-(--accent)">things</em>{" "}
-                  we hold to.
-                </h2>
-              </div>
-              <p className="text-(--ink-soft) lg:pt-12 lg:self-end leading-relaxed">
-                Confidence looks different on everyone. That&apos;s why
-                everything we do is customized, intentional, and designed to
-                help you feel your best.
+            <div className="mb-10">
+              <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--ink-mute) mb-4">
+                Principles
+              </p>
+              <h2 className="font-nyght text-4xl md:text-5xl leading-tight text-balance">
+                Four{" "}
+                <em className="font-nyght-italic text-(--accent)">things</em> we
+                hold to.
+              </h2>
+              <p className="text-(--ink-soft) leading-relaxed mt-4">
+                Confidence looks different on everyone.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-px bg-(--line-soft)/80 rounded-2xl overflow-hidden border border-b-8 border-(--line-soft)">
+            <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10">
               {[
                 {
-                  num: "01",
                   heading: (
                     <span>
                       Personalized{" "}
@@ -223,10 +194,9 @@ export default function AboutPage() {
                       </em>
                     </span>
                   ),
-                  body: "At Moxie, every service is approached with care, intention, and attention to detail. The focus is on creating a customized experience that never feels rushed and always feels personal.",
+                  body: "No rushing. Every service gets care and close attention, so it always feels personal.",
                 },
                 {
-                  num: "02",
                   heading: (
                     <span>
                       Beauty is never{" "}
@@ -235,10 +205,9 @@ export default function AboutPage() {
                       </em>
                     </span>
                   ),
-                  body: "No two clients are the same, and no two services should be either. Every recommendation, lash set, brow service, and treatment is thoughtfully customized to your features, lifestyle, and goals.",
+                  body: "No two clients are the same. Each lash set and brow service is fitted to your features, lifestyle and goals.",
                 },
                 {
-                  num: "03",
                   heading: (
                     <span>
                       Every detail is{" "}
@@ -247,10 +216,9 @@ export default function AboutPage() {
                       </em>
                     </span>
                   ),
-                  body: "From the mini fridge stocked with cold drinks to the little touches throughout the studio, every detail is chosen to create an experience that feels comfortable, welcoming, and uniquely Moxie.",
+                  body: "From cold drinks in the mini fridge to the little touches around the studio, it’s all chosen so you feel welcome.",
                 },
                 {
-                  num: "04",
                   heading: (
                     <span>
                       Confidence doesn&apos;t end at{" "}
@@ -260,17 +228,14 @@ export default function AboutPage() {
                     </span>
                     // cSpell:ignore doesn
                   ),
-                  body: "Beautiful results are only part of the experience. We believe in setting clients up for success with education, aftercare, and ongoing support long after the appointment is over.",
+                  body: "We send you home knowing how to look after your results, and we’re here if you have questions.",
                 },
-              ].map(({ num, heading, body }) => (
-                <div key={num} className="bg-(--background) p-8 lg:p-10">
-                  <span className="font-nyght-bold text-[10px] tracking-[0.3em] uppercase text-(--ink-mute) block mb-4">
-                    {num}
-                  </span>
+              ].map(({ heading, body }) => (
+                <div key={body} className="open-line">
                   <h3 className="font-nyght text-xl md:text-2xl text-(--foreground) mb-3 leading-snug">
                     {heading}
                   </h3>
-                  <p className="text-sm text-(--ink-soft) leading-relaxed">
+                  <p className="text-base text-(--ink-soft) leading-relaxed">
                     {body}
                   </p>
                 </div>
@@ -295,11 +260,9 @@ export default function AboutPage() {
                 </h2>
               </div>
               <p className="text-(--ink-soft) lg:pt-12 lg:self-end leading-relaxed">
-                Moxie was designed to feel like a breath of fresh air. Created
-                with comfort, confidence, and connection in mind, it&apos;s a
-                space where every detail serves a purpose — from the carefully
-                curated d&eacute;cor to the little touches clients have come to
-                love.
+                Moxie was designed to feel like a breath of fresh air, a calm
+                and comfortable room with d&eacute;cor and little touches
+                clients have come to love.
               </p>
             </div>
           </div>
@@ -309,25 +272,25 @@ export default function AboutPage() {
             images={[
               {
                 src: "/images/moxie-about-lobby.jpg",
-                alt: "The Moxie studio lobby",
+                alt: "Lounge with a black velvet sofa, a palm and a gold coffee table",
                 width: 600,
                 height: 800,
               },
               {
                 src: "/images/moxie-home-room-two.jpg",
-                alt: "A Moxie treatment room",
+                alt: "Treatment room with white flowers hanging over the bed",
                 width: 600,
                 height: 800,
               },
               {
                 src: "/images/moxie-about-room-one.jpg",
-                alt: "The Moxie studio",
+                alt: "A lash appointment under the Moxie logo, beside a pink neon sign",
                 width: 800,
                 height: 800,
               },
               {
                 src: "/images/moxie-about-posters.jpg",
-                alt: "Artwork inside Moxie Beauty Studio",
+                alt: "Three gold-framed drawings of women in sunglasses above a shelf",
                 width: 800,
                 height: 800,
               },

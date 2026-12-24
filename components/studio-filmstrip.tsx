@@ -88,7 +88,7 @@ export default function StudioFilmstrip({
         role="region"
         aria-label={ariaLabel}
         tabIndex={0}
-        className="flex gap-7 overflow-x-auto snap-x snap-mandatory scroll-px-3 pt-3 pb-10 -ml-3 pl-3 pr-10focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+        className="flex gap-7 overflow-x-auto snap-x snap-mandatory scroll-px-3 pt-3 pb-10 -ml-3 pl-3 pr-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
         style={{ WebkitMaskImage: maskImage, maskImage }}
       >
         {images.map(({ src, alt, width, height }, i) => (
