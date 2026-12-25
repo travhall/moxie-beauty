@@ -10,6 +10,7 @@ import Footer from "@/components/footer";
 import RouteFocusReset from "@/components/route-focus-reset";
 import MeshGradient from "@/components/mesh-gradient";
 import { siteConfig } from "@/lib/site-config";
+import { openingHoursSpecification } from "@/lib/hours";
 import { getSquareServicesSafe } from "@/lib/square";
 import { toPickerServices } from "@/lib/booking-picker";
 
@@ -175,20 +176,9 @@ export default async function RootLayout({
                   longitude: siteConfig.address.geo.lng,
                 },
                 priceRange: "$$",
-                openingHoursSpecification: [
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: [
-                      "Tuesday",
-                      "Wednesday",
-                      "Thursday",
-                      "Friday",
-                      "Saturday",
-                    ],
-                    opens: "10:00",
-                    closes: "19:00",
-                  },
-                ],
+                openingHoursSpecification: openingHoursSpecification(
+                  siteConfig.hours.week,
+                ),
                 sameAs: [
                   siteConfig.social.instagram.href,
                   siteConfig.social.facebook.href,

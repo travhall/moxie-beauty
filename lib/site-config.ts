@@ -6,6 +6,19 @@
  * Wire up to Square / a CMS later — swap values here and everything updates.
  */
 
+import { shortOpenDays, type DayHours } from "./hours";
+
+/** 24-hour times; null means closed. */
+const week: DayHours[] = [
+  { day: "Monday", opens: null, closes: null },
+  { day: "Tuesday", opens: "10:00", closes: "19:00" },
+  { day: "Wednesday", opens: "10:00", closes: "19:00" },
+  { day: "Thursday", opens: "10:00", closes: "19:00" },
+  { day: "Friday", opens: "10:00", closes: "19:00" },
+  { day: "Saturday", opens: "10:00", closes: "19:00" },
+  { day: "Sunday", opens: null, closes: null },
+];
+
 export const siteConfig = {
   name: "Moxie Beauty Studio",
   tagline: "Brow & Lash Studio · Rochester, WI",
@@ -41,7 +54,10 @@ export const siteConfig = {
   hours: {
     /** Human-readable summary for nav drawer and hero meta */
     display: "By Appointment Only",
-    note: "Tue – Sat",
+    /** Open days in short form, worked out from `week` */
+    note: shortOpenDays(week),
+    /** The only place opening times are typed */
+    week,
   },
 
   social: {

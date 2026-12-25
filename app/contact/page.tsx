@@ -1,4 +1,11 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
+import {
+  abbreviateDay,
+  dayLabel,
+  isOpen,
+  openDayRanges,
+} from "@/lib/hours";
 import Appointments from "@/components/appointments";
 import Breadcrumbs from "@/components/breadcrumbs";
 import PageIntro from "@/components/page-intro";
@@ -54,7 +61,9 @@ const PlusIcon = () => (
 /* Google's plain map embed: no API key and no billing account. */
 const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(siteConfig.address.display)}&z=16&output=embed`;
 
-/* ── FAQ data ───────────────────────────────────────────────────────────── */
+const openRanges = openDayRanges(siteConfig.hours.week);
+
+/* ── FAQ data───────────────────────────────────────────────────────────── */
 const faqItems = [
   {
     num: "01",
@@ -169,66 +178,44 @@ export default function ContactPage() {
                 </p>
                 <h2 className="font-nyght text-3xl lg:text-4xl leading-tight mb-8 text-balance">
                   Open{" "}
-                  <em className="font-nyght-italic text-(--accent)">Tuesday</em>{" "}
-                  through{" "}
-                  <em className="font-nyght-italic text-(--accent)">
-                    Saturday,
-                  </em>{" "}
+                  {openRanges.map(({ first, last }, i) => (
+                    <Fragment key={first}>
+                      {i > 0 && "and "}
+                      {first !== last && (
+                        <>
+                          <em className="font-nyght-italic text-(--accent)">
+                            {first}
+                          </em>{" "}
+                          through{" "}
+                        </>
+                      )}
+                      <em className="font-nyght-italic text-(--accent)">
+                        {`${last},`}
+                      </em>{" "}
+                    </Fragment>
+                  ))}
                   by appointment.
                 </h2>
 
                 {/* Schedule rows */}
                 <div className="rule-fade border-t border-(--line-soft)">
-                  {[
-                    { day: "Monday", abbr: "Mon", open: false, tag: "Closed" },
-                    {
-                      day: "Tuesday",
-                      abbr: "Tue",
-                      open: true,
-                      tag: "10 AM – 7 PM",
-                    },
-                    {
-                      day: "Wednesday",
-                      abbr: "Wed",
-                      open: true,
-                      tag: "10 AM – 7 PM",
-                    },
-                    {
-                      day: "Thursday",
-                      abbr: "Thu",
-                      open: true,
-                      tag: "10 AM – 7 PM",
-                    },
-                    {
-                      day: "Friday",
-                      abbr: "Fri",
-                      open: true,
-                      tag: "10 AM – 7 PM",
-                    },
-                    {
-                      day: "Saturday",
-                      abbr: "Sat",
-                      open: true,
-                      tag: "10 AM – 7 PM",
-                    },
-                    { day: "Sunday", abbr: "Sun", open: false, tag: "Closed" },
-                  ].map(({ day, abbr, open, tag }) => (
+                  {siteConfig.hours.week.map((hours) => (
                     <div
-                      key={day}
+                      key={hours.day}
                       className="flex items-center justify-between border-b border-(--line-soft) py-4 gap-4"
                     >
                       <div className="flex items-center gap-3">
                         <span className="font-nyght-bold text-[10px] tracking-[0.25em] uppercase text-(--ink-mute) w-8">
-                          {abbr}
+                          {abbreviateDay(hours.day)}
                         </span>
                         <span className="font-nyght text-base md:text-lg text-(--foreground)">
-                          {day}
+                          {hours.day}
                         </span>
                       </div>
                       <span
-                        className={`text-[12px] tracking-widest uppercase ${open ? "text-(--ink-soft)" : "text-(--ink-mute)"}`}
+                        className={`text-[12px] tracking-widest uppercase ${isOpen(hours) ? "text-(--ink-soft)" : "text-(--ink-mute)"}`}
                       >
-                        {tag}
+                        {dayLabel(hours)}
                       </span>
                     </div>
                   ))}
