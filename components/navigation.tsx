@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "next-view-transitions";
 import { usePathname } from "next/navigation";
 import Logo from "./logo";
@@ -69,36 +69,6 @@ export default function Navigation() {
     };
   }, []);
 
-  // ── Gooey desktop nav blob ─────────────────────────────────────────────────
-  //
-  // The effect works in two layers:
-  //   1. A blob div (absolutely positioned, rounded-full) that moves and stretches
-  //      between nav items. It sits inside a container that has an SVG gooey filter
-  //      applied — feGaussianBlur + feColorMatrix alpha threshold — which makes the
-  //      blob's edges look organic/liquid rather than perfectly geometric.
-  //   2. The nav links sit on top (z-10) on a separate unfiltered layer so the
-  //      filter doesn't blur the text.
-  //
-  // Animation has two phases:
-  //   Phase 1 — stretch: the blob quickly extends to cover both the old and new
-  //             item positions, creating a liquid bridge.
-  //   Phase 2 — snap: the blob contracts to sit only under the new item, with a
-  //             spring-y overshoot easing for the organic feel.
-
-  const desktopNavRef = useRef<HTMLElement>(null);
-  const blobTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const prevBlobRef = useRef<{ left: number; width: number } | null>(null);
-  const [blobStyle, setBlobStyle] = useState<React.CSSProperties>({
-    opacity: 0,
-  });
-
-  // Cleanup pending timeout on unmount
-  useEffect(() => {
-    return () => {
-      if (blobTimeoutRef.current) clearTimeout(blobTimeoutRef.current);
-    };
-  }, []);
-
   // ── Focus management ───────────────────────────────────────────────────────
   // Move focus into the drawer on open; return it to the trigger on close.
   const hamburgerRef = useRef<HTMLButtonElement>(null);
@@ -114,106 +84,6 @@ export default function Navigation() {
       hamburgerRef.current?.focus();
     }
   }, [menuOpen]);
-
-  const handleLinkEnter = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>) => {
-      const nav = desktopNavRef.current;
-      if (!nav) return;
-
-      const navRect = nav.getBoundingClientRect();
-      const linkRect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-
-      const newLeft = linkRect.left - navRect.left;
-      const newWidth = linkRect.width;
-      const padY = 0;
-      const top = linkRect.top - navRect.top - padY;
-      const height = linkRect.height + padY * 2;
-
-      if (blobTimeoutRef.current) clearTimeout(blobTimeoutRef.current);
-
-      // Respect the OS reduce-motion preference — skip the two-phase animation
-      // and just snap the blob directly to its destination.
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-
-      if (!prevBlobRef.current || reducedMotion) {
-        // First hover or reduced-motion — snap directly to position
-        setBlobStyle({
-          left: newLeft,
-          top,
-          width: newWidth,
-          height,
-          opacity: 1,
-          transform: "scaleY(1)",
-          transition: reducedMotion
-            ? "none"
-            : "opacity 0.18s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1)",
-        });
-      } else {
-        const prev = prevBlobRef.current;
-        const movingRight = newLeft > prev.left;
-
-        // Phase 1: stretch to bridge old + new positions; squish height so the
-        // blob "thins out" as it pours — amplifies the liquid mercury feel
-        if (movingRight) {
-          // Moving right: left edge holds, right edge rushes ahead
-          setBlobStyle({
-            left: prev.left,
-            top,
-            width: newLeft + newWidth - prev.left,
-            height,
-            opacity: 1,
-            transform: "scaleY(0.3)",
-            transition:
-              "width 0.22s cubic-bezier(0.4,0,0.6,1), transform 0.22s cubic-bezier(0.4,0,0.6,1), opacity 0.18s ease",
-          });
-        } else {
-          // Moving left: right edge holds, left edge rushes ahead
-          setBlobStyle({
-            left: newLeft,
-            top,
-            width: prev.left + prev.width - newLeft,
-            height,
-            opacity: 1,
-            transform: "scaleY(0.3)",
-            transition:
-              "left 0.22s cubic-bezier(0.4,0,0.6,1), width 0.22s cubic-bezier(0.4,0,0.6,1), transform 0.22s cubic-bezier(0.4,0,0.6,1), opacity 0.18s ease",
-          });
-        }
-
-        // Phase 2: spring-snap to destination — overshoot easing makes it
-        // feel like a droplet settling
-        blobTimeoutRef.current = setTimeout(() => {
-          setBlobStyle({
-            left: newLeft,
-            top,
-            width: newWidth,
-            height,
-            opacity: 1,
-            transform: "scaleY(1)",
-            transition:
-              "left 0.45s cubic-bezier(0.34,1.56,0.64,1), width 0.45s cubic-bezier(0.34,1.56,0.64,1), transform 0.45s cubic-bezier(0.34,1.56,0.64,1)",
-          });
-        }, 200);
-      }
-
-      prevBlobRef.current = { left: newLeft, width: newWidth };
-    },
-    [],
-  );
-
-  const handleNavLeave = useCallback(() => {
-    if (blobTimeoutRef.current) clearTimeout(blobTimeoutRef.current);
-    // Implode: squish to a point in the center before going transparent
-    setBlobStyle((s) => ({
-      ...s,
-      transform: "scaleX(0.4) scaleY(0)",
-      opacity: 0,
-      transition: "transform 0.28s cubic-bezier(0.4,0,1,1), opacity 0.28s ease",
-    }));
-    prevBlobRef.current = null;
-  }, []);
 
   return (
     <>
@@ -241,62 +111,9 @@ export default function Navigation() {
 
             {/* Desktop nav links */}
             <nav
-              ref={desktopNavRef}
-              className="hidden lg:flex items-center gap-10 relative"
+              className="nav-quiet hidden lg:flex items-center gap-10"
               aria-label="Main navigation"
-              onMouseLeave={handleNavLeave}
             >
-              {/* SVG gooey filter definition — zero-size, purely declarative */}
-              <svg
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  width: 0,
-                  height: 0,
-                  overflow: "hidden",
-                }}
-              >
-                <defs>
-                  <filter
-                    id="nav-goo"
-                    x="-30%"
-                    y="-100%"
-                    width="600%"
-                    height="300%"
-                  >
-                    {/* Blur spreads the alpha, color matrix thresholds it back
-                        to create organic edges instead of hard geometry */}
-                    <feGaussianBlur
-                      in="SourceGraphic"
-                      stdDeviation="8"
-                      result="blur"
-                    />
-                    <feColorMatrix
-                      in="blur"
-                      type="matrix"
-                      values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -4"
-                    />
-                  </filter>
-                </defs>
-              </svg>
-
-              {/* Blob layer — the filter makes edges organic/liquid */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 pointer-events-none"
-                style={{ filter: "url(#nav-goo)" }}
-              >
-                <div
-                  className="absolute rounded-full"
-                  style={{
-                    background:
-                      "color-mix(in oklab, var(--accent) 40%, var(--background))",
-                    ...blobStyle,
-                  }}
-                />
-              </div>
-
-              {/* Nav links */}
               {NAV_ITEMS.map((item) => {
                 const isActive = isNavActive(item);
                 return (
@@ -304,15 +121,13 @@ export default function Navigation() {
                     key={item.href}
                     href={item.href}
                     className={[
-                      "relative z-10 px-3 py-2 text-sm font-semibold tracking-[0.06em] no-underline rounded-full",
-                      "transition-[color,background-color,box-shadow] duration-250",
+                      "px-3 py-2 text-sm font-semibold tracking-[0.06em] no-underline rounded-full",
                       "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)",
                       isActive
                         ? "text-(--accent-text) bg-[color-mix(in_oklab,var(--accent)_18%,var(--background))] shadow-[inset_0_1px_0_0_color-mix(in_oklab,white_60%,transparent),inset_0_-1px_0_0_color-mix(in_oklab,var(--midnite-800)_10%,transparent)] pointer-events-none"
                         : "text-(--ink-soft) hover:text-(--foreground)",
                     ].join(" ")}
                     aria-current={isActive ? "page" : undefined}
-                    onMouseEnter={handleLinkEnter}
                   >
                     {item.name}
                   </Link>

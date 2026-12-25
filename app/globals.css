@@ -479,6 +479,34 @@ details.faq-item[open] .faq-chev {
   opacity: 0.7;
 }
 
+/* ---------- Main menu: the others step back ---------- */
+/* Pointing at or tabbing to a link dims the rest; the current page never dims.
+   Brightening waits a beat so crossing the gap between links doesn't flash.
+   0.65 keeps the faded words at 4.5:1 in both themes. */
+.nav-quiet > a {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.3s ease 0.12s;
+}
+.nav-quiet > a:focus-visible {
+  transition-delay: 0s;
+}
+.nav-quiet:has(> a:focus-visible) > a:not(:focus-visible):not([aria-current]) {
+  opacity: 0.65;
+  transition-delay: 0s;
+}
+@media (hover: hover) {
+  .nav-quiet > a:hover {
+    transition-delay: 0s;
+  }
+  .nav-quiet:has(> a:hover) > a:not(:hover):not([aria-current]) {
+    opacity: 0.65;
+    transition-delay: 0s;
+  }
+}
+
 /* ---------- Information sections ---------- */
 /* A leaf-shaped band for things to know, with the gradient line along its
    top and bottom; .open-line is one entry inside it. */
@@ -1056,8 +1084,7 @@ body {
 /* ---------- Reduced motion ---------- */
 /*
  * Strips CSS-driven transitions and animations for users who have requested
- * reduced motion (WCAG 2.1 § 2.3.3). JS-driven animations (nav blob) handle
- * this separately via window.matchMedia in navigation.tsx.
+ * reduced motion (WCAG 2.1 § 2.3.3).
  */
 @media (prefers-reduced-motion: reduce) {
   .nav-mobile-drawer {
@@ -1068,9 +1095,6 @@ body {
   }
   .step-content-enter,
   .step-content-exit {
-    animation: none !important;
-  }
-  .theme-thumb-squish {
     animation: none !important;
   }
   body {
@@ -1088,33 +1112,4 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-/* ---------- Theme toggle ---------- */
-/*
- * Two-element thumb trick: outer span handles translateX (position),
- * inner span handles scaleX/scaleY (squish). Keeping them separate means
- * the CSS transition and CSS animation never fight over the same property
- * on the same element.
- *
- * squish: resting → wide oval (mid-travel) → slight overshoot → resting.
- * Paired with a spring translateX on the outer span, this reads as a
- * bead of liquid sliding across the track.
- */
-@keyframes thumbSquish {
-  0% {
-    transform: scaleX(1) scaleY(1);
-  }
-  28% {
-    transform: scaleX(1.5) scaleY(0.72);
-  }
-  62% {
-    transform: scaleX(0.88) scaleY(1.1);
-  }
-  100% {
-    transform: scaleX(1) scaleY(1);
-  }
-}
-.theme-thumb-squish {
-  animation: thumbSquish 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

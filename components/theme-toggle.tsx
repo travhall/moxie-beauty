@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "@/providers/theme-provider";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import SparkleIcon from "@/components/icons/SparkleIcon";
 
 // SSR-safe "has this mounted on the client yet" flag — avoids a setState
@@ -52,118 +52,58 @@ function SunIcon({ className }: { className?: string }) {
 
 // ── Component ────────────────────────────────────────────────────────────────
 
+const iconMotion =
+  "col-start-1 row-start-1 transition-[rotate,scale,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
+
 export default function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
-  const [squishing, setSquishing] = useState(false);
-  // Prevent stacked clicks from re-triggering during animation
-  const animating = useRef(false);
-  const squishTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const onSquishEnd = () => {
-    if (squishTimeout.current) clearTimeout(squishTimeout.current);
-    setSquishing(false);
-    animating.current = false;
-  };
-
-  const toggle = () => {
-    if (animating.current) return;
-    setTheme(theme === "dark" ? "light" : "dark");
-    // Reduced-motion users get no squish keyframe (see globals.css), so there's
-    // no animationend to wait for — skip the lock entirely rather than get stuck.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    animating.current = true;
-    setSquishing(true);
-    // Safety net: CSS animations don't progress while the tab is backgrounded,
-    // so animationend can be delayed indefinitely — this guarantees the toggle
-    // unlocks either way. Not tied to the exact keyframe duration. cSpell:ignore backgrounded
-    squishTimeout.current = setTimeout(onSquishEnd, 700);
-  };
-
-  // SSR placeholder — same dimensions so layout doesn't shift
-  if (!mounted) {
-    return <div className="w-14 h-7 rounded-full" aria-hidden="true" />;
-  }
-
-  const isDark = theme === "dark";
+  // Until mounted the saved theme is unknown, so render hidden but full size.
+  const isDark = mounted && theme === "dark";
 
   return (
     <button
-      onClick={toggle}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      role="switch"
-      aria-checked={isDark}
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      // Starts with the visible words so voice control can find it by them
+      aria-label={
+        isDark
+          ? "Dark mode. Switch to light mode"
+          : "Light mode. Switch to dark mode"
+      }
       className={[
-        // Size & base
-        "relative inline-flex h-7 w-14 rounded-full shrink-0 cursor-pointer overflow-hidden",
-        // Border
-        "border border-(--line)",
-        // Focus
+        // Same shape and lettering as the small buttons
+        "inline-flex h-9 items-center gap-2 rounded-full border pl-3 pr-4 cursor-pointer select-none",
+        "text-[11px] font-medium uppercase tracking-[0.18em] text-(--foreground)",
+        "border-[color-mix(in_oklab,var(--accent)_55%,transparent)]",
+        "bg-[color-mix(in_oklab,var(--accent)_9%,transparent)]",
+        "hover:bg-[color-mix(in_oklab,var(--accent)_20%,transparent)]",
+        "transition-colors duration-300",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)",
-        // Track fill
-        isDark ? "bg-(--midnite-600)" : "bg-(--ivory-rose-100)",
-        // Smooth everything
-        "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        mounted ? "" : "invisible",
       ].join(" ")}
     >
-      {/* ── Rose-gold ambient bloom (dark mode only) ────────────────────── */}
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
-          isDark ? "opacity-100" : "opacity-0"
-        }`}
-        style={{
-          background:
-            "radial-gradient(ellipse at 78% 50%, color-mix(in oklab, var(--accent) 28%, transparent) 0%, transparent 65%)",
-        }}
-      />
-
-      {/* ── Thumb ── outer span: handles translateX position ────────────── */}
-      <span
-        aria-hidden="true"
-        className={[
-          "absolute top-0.5 h-5.5 w-5.5",
-          // Spring position transition
-          "transition-transform duration-300 ease-in-out",
-          isDark ? "translate-x-7.5" : "translate-x-0.5",
-        ].join(" ")}
-      >
-        {/* ── Thumb inner: handles squish animation & visual styling ─────── */}
+      {/* Sun turns into the brand star */}
+      <span aria-hidden="true" className="grid place-items-center text-(--accent)">
         <span
-          onAnimationEnd={onSquishEnd}
-          className={[
-            "flex h-full w-full items-center justify-center rounded-full",
-            // Ivory face — always light so it pops off both track colors
-            "bg-(--ivory-rose-50)",
-            // Subtle shadow to lift it off the track
-            "shadow-[0_1px_4px_color-mix(in_oklab,var(--midnite-800)_22%,transparent),0_0_0_0.5px_color-mix(in_oklab,var(--midnite-800)_6%,transparent)]",
-            // Squish keyframe — applied while animating
-            squishing ? "theme-thumb-squish" : "",
-          ].join(" ")}
+          className={`${iconMotion} ${isDark ? "opacity-0 scale-30 rotate-135" : "opacity-100 scale-100 rotate-0"}`}
         >
-          {/* Sun — visible in light mode */}
-          <span
-            className={[
-              "absolute text-(--accent) transition-all duration-300",
-              isDark
-                ? "opacity-0 scale-50 rotate-60"
-                : "opacity-100 scale-100 rotate-0",
-            ].join(" ")}
-          >
-            <SunIcon />
-          </span>
+          <SunIcon className="size-4" />
+        </span>
+        <span
+          className={`${iconMotion} ${isDark ? "opacity-100 scale-100 rotate-0" : "opacity-0 scale-20 -rotate-180"}`}
+        >
+          <SparkleIcon className="size-4" />
+        </span>
+      </span>
 
-          {/* Sparkle — visible in dark mode */}
-          <span
-            className={[
-              "absolute text-(--accent) transition-all duration-300",
-              isDark
-                ? "opacity-100 scale-100 rotate-0"
-                : "opacity-0 scale-50 -rotate-60",
-            ].join(" ")}
-          >
-            <SparkleIcon />
-          </span>
+      {/* Both names share one cell, so the width never changes */}
+      <span aria-hidden="true" className="grid whitespace-nowrap">
+        <span className={`col-start-1 row-start-1 ${isDark ? "invisible" : ""}`}>
+          Light mode
+        </span>
+        <span className={`col-start-1 row-start-1 ${isDark ? "" : "invisible"}`}>
+          Dark mode
         </span>
       </span>
     </button>
