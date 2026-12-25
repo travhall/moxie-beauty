@@ -71,7 +71,7 @@ export default async function Services() {
               intentionally.
             </h2>
           </div>
-          <p className="text-[17px] leading-relaxed text-(--ink-soft) max-w-[56ch] justify-self-end">
+          <p className="text-[17px] leading-relaxed text-(--ink-soft) max-w-[56ch] lg:justify-self-end">
             Every appointment begins with a one on one consultation. We map your
             features, talk through how you want to look and feel, and tailor the
             work from there. No two faces are the same &mdash; your brows

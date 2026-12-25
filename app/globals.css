@@ -792,17 +792,12 @@ details.faq-item[open] .faq-chev {
   opacity: 0.3;
 }
 
-/* Home preview: three across, with long descriptions trimmed */
+/* Home preview: three across. Descriptions run in full, since they can carry
+   booking rules that must not be cut off. */
 @media (min-width: 1024px) {
   .service-grid.service-grid-three {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-.service-grid-three .service-card-desc {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
 }
 
 /* Leaf shape: big corners top-left and bottom-right. On hover only the

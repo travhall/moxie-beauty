@@ -243,7 +243,7 @@ export default function AboutPage() {
         {/* ── Studio mosaic ─────────────────────────────────────────────── */}
         <section className="py-20">
           <div className={container}>
-            <div className="grid lg:grid-cols-[1fr_540px] justify-between gap-16 mb-12">
+            <div className="grid lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_540px] justify-between gap-16 mb-12">
               <div>
                 <p className="font-nyght-bold text-[11px] tracking-[0.32em] uppercase text-(--ink-mute) mb-4">
                   The space

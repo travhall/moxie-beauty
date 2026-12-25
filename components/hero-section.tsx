@@ -8,7 +8,9 @@ import { siteConfig } from "@/lib/site-config";
 export default function HeroSection() {
   return (
     <section
-      className="info-band hero-band min-h-[calc(100svh-8rem)] flex items-center overflow-hidden"
+      // Full screen height, except on upright tablets: there is no photo at
+      // that width, so the copy would float in a mostly empty screen
+      className="info-band hero-band min-h-[calc(100svh-8rem)] md:min-h-0 lg:min-h-[calc(100svh-8rem)] flex items-center overflow-hidden"
       id="hero"
       tabIndex={-1}
       aria-label="Hero section"
